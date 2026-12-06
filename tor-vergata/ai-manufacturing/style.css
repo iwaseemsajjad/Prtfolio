@@ -1,0 +1,78 @@
+body { margin: 0; background: #fff; color: #111; font: 17px/1.55 Georgia, "Times New Roman", Times, serif; }
+main { max-width: 880px; margin: 0 auto; padding: 18px 22px 40px; }
+h1 { font-size: 29px; line-height: 1.2; margin: 22px 0 8px; }
+h2 { font-size: 23px; margin: 48px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #888; }
+h3 { font-size: 18.5px; margin: 32px 0 8px; }
+p { margin: 0 0 12px; }
+a { color: #0645ad; }
+.by { color: #333; margin-bottom: 20px; }
+.toc { margin: 4px 0 0; padding-left: 22px; }
+
+/* tables and figures, as in a report */
+.cap { margin: 20px 0 4px; font-size: 15.5px; }
+table { border-collapse: collapse; margin: 0 0 18px; font-size: 15.5px; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; }
+th, td { padding: 4px 16px 4px 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid #000; font-weight: bold; }
+td.n, th + th { text-align: right; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { padding-bottom: 6px; }
+table.wide td:first-child { white-space: nowrap; }
+.figs { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 18px 0; }
+.figs figure { flex: 1 1 340px; margin: 0; }
+.figs.one figure { flex: 0 1 470px; }
+.figs img { width: 100%; height: auto; display: block; }
+figcaption { font-size: 15px; margin-top: 3px; }
+
+/* the parts you can use */
+.try { border: 1px solid #aaa; padding: 14px 18px 16px; margin: 8px 0 10px; }
+.howto { font-size: 16px; }
+label { font-size: 15.5px; }
+select, input, button { font: inherit; font-size: 15.5px; }
+select { display: block; margin-top: 2px; padding: 3px 4px; max-width: 100%; }
+button { padding: 4px 12px; cursor: pointer; }
+input[type=range] { accent-color: #0072bd; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 12px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 34px; align-items: start; margin-top: 14px; }
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.maps figcaption { margin: 0 0 3px; }
+.maps canvas { width: 100%; display: block; cursor: crosshair; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; margin: 6px 0 10px; }
+.legend em { font-style: normal; }
+.sw { display: inline-block; width: 13px; height: 13px; background: #000; vertical-align: -2px; margin-right: 6px; }
+#ramp { display: inline-block; width: 130px; height: 11px; margin: 0 6px; vertical-align: -1px; }
+#condStats table, #point table, #platingResult table { margin: 0 0 6px; font-size: 15.5px; }
+.sliders { display: grid; gap: 7px; }
+.sliders label { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; }
+.sliders output { font-variant-numeric: tabular-nums; }
+.sliders input { grid-column: 1 / -1; width: 100%; margin: 1px 0 0; }
+.big { font-weight: bold; }
+.right { color: #1a6e1a; } .wrong { color: #b00020; }
+#thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+#thumbs button { padding: 0; border: 3px solid transparent; background: none; line-height: 0; }
+#thumbs button[aria-pressed="true"] { border-color: #0072bd; }
+#thumbs img { width: 100%; display: block; }
+.upload { margin-top: 12px; font-size: 15.5px; }
+.upload input { display: block; margin-top: 4px; max-width: 100%; font-size: 14.5px; }
+#photo { width: 100%; max-width: 384px; display: block; margin-top: 8px; }
+.bars { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin: 4px 0 2px; font-size: 15.5px; }
+.bars > div { display: contents; }
+.bars i { display: block; height: 11px; background: #bbb; }
+.bars .on i { background: #0072bd; }
+.plot { margin: 14px 0 0; }
+.plot canvas { width: 100%; max-width: 520px; display: block; }
+footer { margin-top: 50px; padding-top: 8px; border-top: 1px solid #888; font-size: 15px; color: #333; }
+button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible, a:focus-visible { outline: 2px solid #0072bd; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  main { padding: 10px 14px 30px; }
+  h1 { font-size: 24px; } h2 { font-size: 21px; margin-top: 38px; }
+  .two, .maps { grid-template-columns: minmax(0, 1fr); }
+  .maps { gap: 10px; }
+  .try { padding: 10px 10px 12px; }
+  table { font-size: 14px; } th, td { padding-right: 10px; }
+  table.wide { display: block; overflow-x: auto; }
+  table.wide td:first-child { white-space: normal; min-width: 120px; }
+  table.wide th { white-space: nowrap; }
+  #point, #platingResult { position: sticky; top: 0; z-index: 1; background: #fff; padding: 4px 0; }
+}

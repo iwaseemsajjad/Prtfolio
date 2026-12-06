@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tape2Trace — Waseem Sajjad</title>
+<meta name="description" content="Tape2Trace resolves G-code dialects into canonical, order-free typed motion segments with explicit machine state, grounds understanding as line-span to 3D-segment pointer pairs, and pre-registers whether a learned neural interface beats a preprocessor. Work in progress.">
+<meta property="og:title" content="Tape2Trace — Waseem Sajjad">
+<meta property="og:description" content="Tape2Trace resolves G-code dialects into canonical, order-free typed motion segments with explicit machine state, grounds understanding as line-span to 3D-segment pointer pairs, and pre-registers whether a learned neural interface beats a preprocessor. Work in progress.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,380;9..144,430;9..144,560&family=Inter:wght@400;500;600;650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Waseem</b> Sajjad</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="resume.html">Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="paper-page">
+
+<div class="paper-shell">
+<div class="paper-body">
+
+<section class="page-head wrap" id="top">
+  <a class="back" href="research.html">← All research</a>
+  <div class="label">Research · Work in Progress</div>
+  <h1>Tape2Trace</h1>
+  <p class="paper-sub">The machine tape is not the toolpath: resolving G-code dialects into canonical, order-free motion segments — and measuring whether a learned neural interface, not just the preprocessor, carries the win.</p>
+  <div class="paper-authors">Waseem Sajjad — NUST University</div>
+  <div class="paper-actions">
+    <a class="btn btn--accent" href="#cite">Cite</a>
+    <span class="doc-chip">Pre-registered · Week-1 gates pending</span>
+  </div>
+</section>
+
+<section class="sec wrap" id="highlights" style="padding-top:clamp(2rem,5vw,3.5rem)">
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="k">Open dialects</div>
+      <div class="v">3</div>
+      <div class="d">LinuxCNC/rs274, grbl, and Marlin — the machine languages with open, exact interpreters. Fanuc/Haas are out of scope (no open interpreter).</div>
+    </div>
+    <div class="stat reveal">
+      <div class="k">Machine-state vector</div>
+      <div class="v">27-dim</div>
+      <div class="d">Every canonical motion segment carries absolute pose plus the explicit modal interpreter state a raw token stream hides.</div>
+    </div>
+    <div class="stat reveal">
+      <div class="k">Target venue</div>
+      <div class="v">NeurIPS D&amp;B</div>
+      <div class="d">NeurIPS 2027 Datasets &amp; Benchmarks; a CVPR main-track submission only as a gated escalation.</div>
+    </div>
+    <div class="stat reveal">
+      <div class="k">Falsification gate</div>
+      <div class="v">Pre-registered</div>
+      <div class="d">A committed Week-5 go/no-go; a benchmark-only pivot is a legitimate, publishable outcome — not a failure to hide.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:0">
+  <div class="prose" style="margin-inline:0">
+    <p class="lede">A machine program's every token means different geometry under different distant context — <code>G90/G91</code>, units, work offsets, cutter comp, modal feed, all set arbitrarily far upstream. Identical substrings, different toolpaths. That's why neural models of machine programs stall at ~20-line toy examples. Tape2Trace resolves the tape into what it actually means.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="overview" style="padding-top:0">
+  <div class="sec-head"><h2>Overview</h2></div>
+  <div class="prose" style="margin-inline:0">
+    <p>Neural models of machine programs — G-code LLMs, print-time predictors, CNC-verification VLMs — all consume <em>raw tape</em>: a flat token stream whose every token's geometry is an integral over hidden modal interpreter state set far upstream. Because the same substring can mean different geometry under different distant context, models never build a stable representation, and they break down on programs barely longer than a toy example.</p>
+    <p>Tape2Trace resolves any open-interpreter dialect into a <em>canonical, order-free set of typed motion segments</em>, each carrying an absolute pose and an explicit 27-dimensional machine-state vector, and grounds understanding as <em>line-span ↔ 3D-segment pointer pairs</em>. Crucially, with a pre-registered control it measures whether the <em>learned neural interface</em> — not merely the preprocessor — is what carries the win, so the paper can honestly separate “a new neural interface” from “run a preprocessor, then use a normal decoder.”</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="approach" style="padding-top:0">
+  <div class="sec-head"><h2>Approach</h2></div>
+  <div class="prose" style="margin-inline:0">
+    <ul>
+      <li><strong>Resolve, don't tokenize.</strong> An exact open interpreter (LinuxCNC/rs274) is the oracle that turns raw tape into a fully-resolved program trace — absolute geometry with the modal state made explicit.</li>
+      <li><strong>Canonical typed segments.</strong> The trace is a canonical, order-free set of typed motion segments (the interface <em>and</em> the label format) — a representation that no longer depends on where you started reading.</li>
+      <li><strong>Grounding as pointers.</strong> Understanding is posed as line-span ↔ 3D-segment pointer pairs, so a model must point at both the responsible source lines and the geometry they produce.</li>
+      <li><strong>The mechanism test.</strong> A dual-stream + pointer architecture (OURS) is compared against a single-stream model over the <em>same</em> resolved trace (B2) at identical backbone, data, labels, and numeric encoding — leaving <em>architecture</em> as the only free variable.</li>
+      <li><strong>Pre-registered falsification.</strong> The go/no-go is committed before the pilot: OURS must beat B2 by ≥ 10 points on both grounded metrics, with non-overlapping CIs and McNemar tests, and survive ablations — otherwise the claim is dropped.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec wrap" id="contributions" style="padding-top:0">
+  <div class="sec-head"><h2>What's New</h2></div>
+  <div class="areas">
+    <div class="area reveal">
+      <div class="tag">01</div>
+      <h3>A canonical trace representation</h3>
+      <p>Resolve any open-interpreter dialect to typed, order-free motion segments carrying absolute pose + explicit modal state — the same object serves as the model interface and the label format.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">02</div>
+      <h3>Grounding as pointer pairs</h3>
+      <p>Machine-program understanding posed as line-span ↔ 3D-segment pointers, so a model is scored on pointing at the responsible source and the geometry it produces.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">03</div>
+      <h3>A learned neural interface — honestly tested</h3>
+      <p>A dual-stream + pointer decoder measured against a matched single-stream control with a pre-registered gate, separating a new interface from “just run a preprocessor.”</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">04</div>
+      <h3>TapeBench</h3>
+      <p>A benchmark for parsing, grounding, segmenting, translating, and timing machine programs across three open dialects, with a committed falsification protocol.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="status" style="padding-top:0">
+  <div class="sec-head"><h2>Status &amp; Plan</h2></div>
+  <div class="prose" style="margin-inline:0">
+    <p>The repository skeleton, the canonical typed-segment schema, the interpreter adapter (stubs), the Week-1 environment gates, and the pre-registration are in place. Week 1 resolves two unknowns — does the exact interpreter run headless, and does the CAD pin produce clean parts — before anything is built on top. The decisive moment is the pre-registered <em>Week-5 mechanism gate</em>: OURS must beat the matched single-stream control by ≥ 10 points on both grounded metrics (with non-overlapping bootstrap CIs and McNemar p &lt; 0.01) and survive its ablations. If it doesn't, the project pivots — cleanly and by prior commitment — to a benchmark-only contribution with an honest “resolve-then-decode” recommendation and the negative result.</p>
+    <p><strong>Scope &amp; honesty.</strong> Every claim concerns <em>program semantics</em> — how models parse, ground, segment, translate, and time machine programs — and makes <em>no</em> claim about real machining outcomes, cutting dynamics, tool wear, or physical safety. Milling data is procedurally-generated synthetic 2.5D (honestly labelled) and additive data is slicer-generated; only dialects with open exact interpreters are verified. Code and the benchmark will be released with the paper.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="cite" style="padding-top:0">
+  <div class="sec-head"><h2>Citation</h2></div>
+  <pre class="bibtex">@misc{sajjad_tape2trace,
+  author = {Waseem Sajjad},
+  title  = {Tape2Trace: Resolving Machine Programs into Canonical Motion
+            Traces for Grounded Neural Understanding},
+  year   = {2027},
+  note   = {In preparation; NeurIPS Datasets and Benchmarks track.}
+}</pre>
+</section>
+</div>
+<nav class="paper-toc" aria-label="On this page">
+  <a href="#top">Top</a>
+  <a href="#highlights">Highlights</a>
+  <a href="#overview">Overview</a>
+  <a href="#approach">Approach</a>
+  <a href="#contributions">What's New</a>
+  <a href="#status">Status</a>
+  <a href="#cite">Citation</a>
+</nav>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="big"><span>Let's build</span><span>something</span><span class="hl">GREAT!</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:thewaseemsajjad@gmail.com">thewaseemsajjad@gmail.com</a>
+        
+        <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener">linkedin.com/in/thewaseemsajjad</a>
+        <div class="foot-social">
+          <a href="https://www.upwork.com/freelancers/~0112a146f79656c9f9" target="_blank" rel="noopener" aria-label="Upwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.211 2.703 2.703a2.707 2.707 0 01-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.551 2.551 0 01-2.547 2.548 2.55 2.55 0 01-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+          <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="year">2026</span> Waseem Sajjad</span>
+      <span>Mechanical Engineer · Product Designer</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

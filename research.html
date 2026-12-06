@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Waseem Sajjad</title>
+<meta name="description" content="Research by Waseem Sajjad — areas of focus and selected papers.">
+<meta property="og:title" content="Research — Waseem Sajjad">
+<meta property="og:description" content="Research by Waseem Sajjad — areas of focus and selected papers.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,380;9..144,430;9..144,560&family=Inter:wght@400;500;600;650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Waseem</b> Sajjad</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="resume.html">Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+
+<section class="page-head wrap">
+  <div class="label">Research</div>
+  <h1>Research</h1>
+  <p class="research-intro">I build verifiable, benchmark-driven machine learning for hard applied problems — from whether vision–language models actually read engineering drawings, to how little data it takes to forecast drought recovery from satellites. The common thread: calibrated, honestly-evaluated models, and datasets that make the claim checkable.</p>
+</section>
+<section class="sec wrap">
+  <div class="sec-head"><h2>Areas</h2></div>
+  <div class="areas">
+    <div class="area reveal">
+      <div class="tag">Area 01</div>
+      <h3>Grounded multimodal reasoning</h3>
+      <p>Do vision–language models actually read an engineering diagram's geometry? I study the perception–reasoning bottleneck: evaluating the same model on a diagram, on a matched symbolic description, and on both — so failures can be attributed to seeing versus thinking.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">Area 02</div>
+      <h3>Verifiable environments &amp; RLVR</h3>
+      <p>Procedural generation with closed-form ground truth as both benchmark and training substrate — supervised fine-tuning and reinforcement learning with verifiable rewards (GRPO), and what it takes for the learned reasoning to survive out-of-distribution.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">Area 03</div>
+      <h3>Design-for-manufacturing intelligence</h3>
+      <p>Encoding machinability judgment — internal-radius tool fit, depth-to-diameter deflection traps — into exact, checkable tasks, so models can be trained and audited on the engineering calls that are most expensive to get wrong late.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">Area 04</div>
+      <h3>Calibrated forecasting for earth observation</h3>
+      <p>Framing environmental prediction as calibrated, censored time-to-event problems — auto-mined benchmarks, survival models with conformal uncertainty, and honest data-rich → data-poor transfer studies, such as forecasting drought-recovery timing across US and Pakistani drylands.</p>
+    </div>
+  </div>
+</section>
+<section class="sec wrap" style="padding-top:0">
+  <div class="sec-head"><h2>Papers &amp; Projects</h2></div>
+  <div class="papers">
+    <article class="paper reveal">
+      <div class="meta">Preprint · 2026 · With co-authors · Under review</div>
+      <h3><a href="mechaverify.html">A Verifiable Synthetic Environment for Grounded Mechanism and Manufacturability Reasoning in Vision–Language Models</a></h3>
+      <p>MechaVerify procedurally generates 2-D mechanism schematics with closed-form ground truth — spanning gear-train kinematics, four-bar Grashof classification, planar mobility, and DFMA machining traps — and uses them as a perception-vs-reasoning diagnostic, an SFT corpus, and an RLVR environment. Frontier models turn out to be perception-bound; GRPO on top of SFT narrows the out-of-distribution gap in all three seeds.</p>
+      <div class="paper-links"><a href="mechaverify.html">Project page</a><a href="https://github.com/itswaseemsajjad/MechaVerify" target="_blank" rel="noopener">Code</a><span class="doc-chip">arXiv — coming soon</span></div>
+    </article>
+    <article class="paper reveal">
+      <div class="meta">Preprint · 2026 · Sole author · Under review</div>
+      <h3><a href="crest.html">CReST: Right-Censored Survival Estimation of Rain-Pulse–Conditioned Vegetation Recovery in Drylands, with Conformal Calibration and Cross-Domain (CONUS → Pakistan) Transfer</a></h3>
+      <p>CReST casts rain-pulse–conditioned vegetation-recovery latency as a right-censored time-to-event problem: auto-mining (drought-dip → confirmed-pulse → recovery) triples from multi-decadal satellite records, estimating the conditional survival function of recovery time with conformal calibration, validating labels against eddy-covariance GPP, and quantifying cross-domain transfer from data-rich CONUS to data-scarce Pakistani drylands.</p>
+      <div class="paper-links"><a href="crest.html">Project page</a><a href="https://github.com/itswaseemsajjad/crest" target="_blank" rel="noopener">Code</a><span class="doc-chip">arXiv — coming soon</span></div>
+    </article>
+    <article class="paper reveal">
+      <div class="meta">Work in progress · 2026 · Sole author</div>
+      <h3><a href="illumination.html">Illumination is the Encoder — Label-Free Spectral Reflectance Recovery under Multiplexed LED Illumination</a></h3>
+      <p>Fire K spectrally-distinct LED flashes and per-pixel RGB → spectrum becomes over-determined — breaking the metamerism that dooms single-shot recovery and letting a small network recover reflectance label-free — with a metamer-breaking scaling law and a presymptomatic plant-stress application. Design &amp; specs complete; the go/no-go K-sweep is the first milestone.</p>
+      <div class="paper-links"><a href="illumination.html">Project page</a><span class="doc-chip">Work in progress</span></div>
+    </article>
+    <article class="paper reveal">
+      <div class="meta">Work in progress · 2027 · Sole author · NeurIPS D&amp;B target</div>
+      <h3><a href="tape2trace.html">Tape2Trace — Resolving Machine Programs into Canonical Motion Traces for Grounded Neural Understanding</a></h3>
+      <p>The machine tape isn't the toolpath: raw G-code hides modal interpreter state, so neural models stall. Tape2Trace resolves any open dialect into canonical typed motion segments, grounds understanding as line-span ↔ 3D-segment pointers, and pre-registers whether a learned neural interface — not just the preprocessor — carries the win.</p>
+      <div class="paper-links"><a href="tape2trace.html">Project page</a><span class="doc-chip">Pre-registered</span></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="big"><span>Let's build</span><span>something</span><span class="hl">GREAT!</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:thewaseemsajjad@gmail.com">thewaseemsajjad@gmail.com</a>
+        
+        <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener">linkedin.com/in/thewaseemsajjad</a>
+        <div class="foot-social">
+          <a href="https://www.upwork.com/freelancers/~0112a146f79656c9f9" target="_blank" rel="noopener" aria-label="Upwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.211 2.703 2.703a2.707 2.707 0 01-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.551 2.551 0 01-2.547 2.548 2.55 2.55 0 01-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+          <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="year">2026</span> Waseem Sajjad</span>
+      <span>Mechanical Engineer · Product Designer</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

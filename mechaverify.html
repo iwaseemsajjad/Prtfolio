@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MechaVerify — Waseem Sajjad</title>
+<meta name="description" content="MechaVerify: a procedurally generated, programmatically verifiable environment for grounded mechanism and manufacturability reasoning in vision–language models. Preprint, under review.">
+<meta property="og:title" content="MechaVerify — Waseem Sajjad">
+<meta property="og:description" content="MechaVerify: a procedurally generated, programmatically verifiable environment for grounded mechanism and manufacturability reasoning in vision–language models. Preprint, under review.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,380;9..144,430;9..144,560&family=Inter:wght@400;500;600;650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Waseem</b> Sajjad</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="resume.html">Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="paper-page">
+
+<div class="paper-shell">
+<div class="paper-body">
+
+<section class="page-head wrap" id="top">
+  <a class="back" href="research.html">← All research</a>
+  <div class="label">Research · Preprint — Under Review</div>
+  <h1>MechaVerify</h1>
+  <p class="paper-sub">A Verifiable Synthetic Environment for Grounded Mechanism and Manufacturability Reasoning in Vision–Language Models</p>
+  <div class="paper-authors">Waseem Sajjad and co-authors — NUST University</div>
+  <div class="paper-actions">
+    <a class="btn btn--accent" href="https://github.com/itswaseemsajjad/MechaVerify" target="_blank" rel="noopener">Code <span class="arw">↗</span></a>
+    <span class="doc-chip">arXiv preprint — coming soon</span>
+  </div>
+</section>
+
+<section class="sec wrap" id="highlights" style="padding-top:clamp(2rem,5vw,3.5rem)">
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="k">Verified instances</div>
+      <div class="v">825</div>
+      <div class="d">Exact closed-form labels, regenerable from seeds — effectively unlimited.</div>
+    </div>
+    <div class="stat reveal">
+      <div class="k">Best frontier accuracy</div>
+      <div class="v">92.9%</div>
+      <div class="d">Gemini 3.1 Pro from the diagram alone — up from 57.1% one generation earlier.</div>
+    </div>
+    <div class="stat reveal">
+      <div class="k">Largest perception gap</div>
+      <div class="v">+28.6 pts</div>
+      <div class="d">Text beats image for Gemini 2.5 Pro — frontier models are perception-bound.</div>
+    </div>
+    <div class="stat reveal">
+      <div class="k">OOD gain from RLVR</div>
+      <div class="v">+8.9 pts</div>
+      <div class="d">GRPO after SFT; the in-dist → OOD gap falls 27.4 → 17.9 points, in 3 of 3 seeds.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:0">
+  <div class="prose" style="margin-inline:0">
+    <p class="lede">MechaVerify procedurally generates engineering-mechanism diagrams whose answers are computable in closed form — so a vision–language model can be diagnosed (does it fail to <em>see</em> or fail to <em>reason</em>?), fine-tuned, and reinforcement-trained against exact, verifiable rewards.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="abstract" style="padding-top:0">
+  <div class="sec-head"><h2>Abstract</h2></div>
+  <div class="prose" style="margin-inline:0">
+    <p>Vision–language models (VLMs) increasingly report strong multimodal reasoning. Yet controlled studies show they often exploit linguistic priors instead of reading a diagram's geometry, and that perception, not reasoning, is usually the binding constraint. Engineering drawings test this acutely. A single misread tooth count, rotation sense, or depth-to-diameter ratio inverts the answer, and such errors are expensive to catch late. We present MechaVerify, a procedurally generated and programmatically verifiable environment that renders two-dimensional mechanism schematics with closed-form ground truth. It spans two task families: kinematics (gear-train rotation sense and speed ratio, four-bar Grashof classification, planar Kutzbach–Grübler mobility) and design-for-manufacturing (internal-radius tool fit and depth-to-diameter machining traps). Adversarial special-case and counterfactual splits penalize shortcut heuristics. Because each instance is synthesized from a known symbolic specification, labels are exact and effectively unlimited.</p>
+    <p>We use MechaVerify three ways. First, as a diagnostic, we pair every diagram with a matched symbolic description and measure a per-model perception gap. The bottleneck is tier-dependent: frontier models are perception-bound (Gemini 2.5 Pro: +28.6 points from text over image; Claude Opus 4.8: +14.3), while small open models are reasoning-bound (gap ≈ 0). The strongest model, Gemini 3.1 Pro, reaches 92.9% from the diagram, up sharply from Gemini 2.5 Pro (57.1%) one generation earlier. Second, as a training corpus, it lifts a 3B open model (Qwen2.5-VL-3B) under QLoRA supervised fine-tuning from 41% to 76% in-distribution, but only from 32% to 49% out-of-distribution (mean over 3 seeds) — a perception-gap analysis locates this shortfall in reading novel geometry. Third, as an RLVR environment, it supports Group Relative Policy Optimization from the SFT checkpoint, which raises out-of-distribution accuracy to 58% and narrows the in-distribution → OOD gap from 27.4 to 17.9 points, in all three seeds, at negligible in-distribution cost. We release the generator, benchmark, verifier, and training and evaluation code. All reported numbers are measured, with adapted-model results averaged over 3 seeds (mean±std).</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="method" style="padding-top:0">
+  <div class="sec-head"><h2>The Environment</h2></div>
+  <div class="prose" style="margin-inline:0">
+    <p>A seed drives a procedural sampler that emits a symbolic mechanism specification; a renderer turns it into an engineering-style schematic while a closed-form solver computes the exact answer and a matched symbolic description. The deterministic verifier that scores the benchmark <strong>doubles as the RLVR reward</strong>, keeping training and evaluation consistent.</p>
+  </div>
+  <figure class="figure reveal">
+    <a href="assets/img/mv/fig1_overview.png" target="_blank" rel="noopener"><img src="assets/img/mv/fig1_overview.png" alt="MechaVerify system overview: generation, materialization, usage" loading="lazy"></a>
+    <figcaption><b>Figure 1</b> A seed drives a procedural sampler → a renderer makes the diagram while a closed-form solver computes the exact answer and a symbolic description. The same solver doubles as the RLVR reward.</figcaption>
+  </figure>
+  <div class="prose" style="margin-inline:0;margin-top:2.2rem">
+    <ul>
+      <li><strong>Kinematics:</strong> gear-train rotation sense and speed ratio (compound stages and idlers), four-bar Grashof classification and rotatability, planar Kutzbach–Grübler mobility — including a redundant-parallelogram paradox where the formula alone gives the wrong answer.</li>
+      <li><strong>Design for manufacturing:</strong> internal-radius tool fit (R<sub>c</sub> ≥ D/2, D ≤ W) and depth-to-diameter deflection traps (h/D &gt; τ) — encoding the two-step dependence where a tight corner forces a small tool that is then slender at depth.</li>
+      <li><strong>Anti-shortcut splits:</strong> an adversarial split (mobility paradox, salient non-driving idlers, change-point four-bars, depth-to-width traps) and a counterfactual split of minimal single edits — insert one idler, cross the Grashof boundary — that flip the answer while the text stays unchanged.</li>
+      <li><strong>v0.1 release:</strong> 825 instances (train 420 · in-dist test 105 · OOD 105 · adversarial 105 · counterfactual 90) across six difficulty levels; everything regenerates exactly from <code>dataset_card.json</code>.</li>
+    </ul>
+  </div>
+  <figure class="figure reveal">
+    <a href="assets/img/mv/fig2_instances.png" target="_blank" rel="noopener"><img src="assets/img/mv/fig2_instances.png" alt="Representative MechaVerify instances: gear trains, four-bar linkage, six-bar skeleton, DFMA pockets, counterfactual pair" loading="lazy"></a>
+    <figcaption><b>Figure 2</b> Representative instances across the kinematics and DFMA families — a compound gear train, four-bar linkage, Stephenson six-bar skeleton, DFMA pocket sections, and a counterfactual pair whose answer flips when a single idler is inserted.</figcaption>
+  </figure>
+</section>
+
+<section class="sec wrap" id="findings" style="padding-top:0">
+  <div class="sec-head"><h2>Three Findings</h2></div>
+  <div class="areas">
+    <div class="area reveal">
+      <div class="tag">Finding 01</div>
+      <h3>Perception is the binding constraint — and it's tier-dependent</h3>
+      <p>Frontier models reason correctly from a symbolic description yet err on the diagram (Claude Opus 4.8: 100% from text, 85.7% from image). The weakest models are the opposite — reasoning-bound, with a perception gap near zero.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">Finding 02</div>
+      <h3>The OOD gap is a reading problem</h3>
+      <p>SFT sharply improves in-distribution diagram-reading (perception gap +0.018 → −0.161) but barely improves it on novel geometry. The generalization shortfall tracks out-of-distribution diagram accuracy, not reasoning.</p>
+    </div>
+    <div class="area reveal">
+      <div class="tag">Finding 03</div>
+      <h3>Verifiable-reward RL narrows the gap</h3>
+      <p>GRPO continued from the SFT checkpoint raises OOD accuracy from 48.8% to 57.7% and cuts the in-dist → OOD gap from 27.4 to 17.9 points — in all three seeds, at negligible in-distribution cost, with lower variance on every metric.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="results" style="padding-top:0">
+  <div class="sec-head"><h2>Results</h2></div>
+  <div class="prose" style="margin-inline:0"><p><strong>Diagram-condition accuracy.</strong> The benchmark is hard and discriminating — no model saturates it, and a single model generation (Gemini 2.5 Pro → 3.1 Pro) lifts accuracy by 36 points.</p></div>
+  <div class="table-scroll">
+    <table class="results-table">
+      <thead><tr><th>Model</th><th class="num">Acc (D)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini 3.1 Pro</td><td class="num">0.929</td><td>strongest</td></tr>
+        <tr><td>Claude Opus 4.8</td><td class="num">0.857</td><td>frontier</td></tr>
+        <tr><td>GPT-5</td><td class="num">0.839</td><td>reasoning model</td></tr>
+        <tr><td>Claude Sonnet 4.5</td><td class="num">0.821</td><td>frontier</td></tr>
+        <tr class="hl"><td>Qwen2.5-VL-3B + SFT (ours)</td><td class="num">0.762</td><td>adapted, 3-seed mean</td></tr>
+        <tr><td>Gemma-4-26B</td><td class="num">0.714</td><td>open-weight</td></tr>
+        <tr><td>Gemini 2.5 Pro</td><td class="num">0.571</td><td>prior generation</td></tr>
+        <tr><td>Qwen2.5-VL-3B base</td><td class="num">0.411</td><td>open base, 0-shot</td></tr>
+        <tr><td>Gemma-4-31B</td><td class="num">0.357</td><td>open-weight</td></tr>
+        <tr><td>Gemini 2.5 Flash</td><td class="num">0.179</td><td>lightweight tier</td></tr>
+        <tr><td>Nemotron-Nano-12B-VL / 30B-Omni</td><td class="num">0.143</td><td>open-weight</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">All rows n = 56, greedy decoding, single sample per item.</p>
+  <figure class="figure reveal">
+    <a href="assets/img/mv/fig3_models.png" target="_blank" rel="noopener"><img src="assets/img/mv/fig3_models.png" alt="Bar chart of diagram-condition accuracy across models" loading="lazy"></a>
+    <figcaption><b>Figure 3</b> Diagram-condition accuracy across frontier, open-weight, and adapted models. No model saturates it; the adapted 3B (ours) lands among far larger open models.</figcaption>
+  </figure>
+
+  <div class="prose" style="margin-inline:0;margin-top:2.4rem"><p><strong>Adaptation.</strong> SFT lifts every split but opens a 27-point generalization gap; RLVR continued from SFT closes a third of it.</p></div>
+  <div class="table-scroll">
+    <table class="results-table">
+      <thead><tr><th>Method (Qwen2.5-VL-3B)</th><th class="num">In-dist</th><th class="num">OOD</th><th class="num">Adversarial</th><th class="num">Gap</th></tr></thead>
+      <tbody>
+        <tr><td>Base (0-shot)</td><td class="num">0.411</td><td class="num">0.321</td><td class="num">0.357</td><td class="num">0.090</td></tr>
+        <tr><td>+ SFT</td><td class="num">0.762 ± 0.045</td><td class="num">0.488 ± 0.037</td><td class="num">0.625 ± 0.064</td><td class="num">0.274</td></tr>
+        <tr><td>+ RLVR (from base)</td><td class="num">0.429</td><td class="num">0.357</td><td class="num">0.375</td><td class="num">0.072</td></tr>
+        <tr class="hl"><td>+ SFT → RLVR</td><td class="num">0.756 ± 0.027</td><td class="num">0.577 ± 0.021</td><td class="num">0.625 ± 0.018</td><td class="num">0.179</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">Same fixed eval set, n = 56 per split. SFT (QLoRA, 200 steps) and SFT → RLVR (GRPO, 150 steps) are mean ± std over 3 seeds; all adaptation runs on a single 16 GB GPU.</p>
+</section>
+
+<section class="sec wrap" id="figures" style="padding-top:0">
+  <div class="sec-head"><h2>Figures</h2></div>
+  <figure class="figure reveal">
+    <a href="assets/img/mv/fig6_gap.png" target="_blank" rel="noopener"><img src="assets/img/mv/fig6_gap.png" alt="Slope chart of the in-distribution to OOD generalization gap, SFT vs SFT plus RLVR" loading="lazy"></a>
+    <figcaption><b>Figure 6</b> The in-distribution → OOD generalization gap, SFT vs SFT → RLVR. RLVR raises the OOD endpoint and flattens the slope, cutting the gap from 27.4 to 17.9 points in all three seeds.</figcaption>
+  </figure>
+  <div class="figure-2">
+    <figure class="figure reveal" style="margin-top:0">
+      <a href="assets/img/mv/fig4_perception.png" target="_blank" rel="noopener"><img src="assets/img/mv/fig4_perception.png" alt="Dumbbell chart of the perception gap by model" loading="lazy"></a>
+      <figcaption><b>Figure 4</b> The perception gap (S − D) is tier-dependent — frontier models are perception-bound, small open models reasoning-bound.</figcaption>
+    </figure>
+    <figure class="figure reveal" style="margin-top:0">
+      <a href="assets/img/mv/fig5_adapt.png" target="_blank" rel="noopener"><img src="assets/img/mv/fig5_adapt.png" alt="Grouped bar chart of accuracy by method and split" loading="lazy"></a>
+      <figcaption><b>Figure 5</b> Accuracy by method and split (mean over 3 seeds, ±1 std). RLVR leaves in-distribution unchanged while raising out-of-distribution by +8.9 points.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:clamp(2.5rem,6vw,4rem)">
+  <div class="sec-head"><h2>Release</h2></div>
+  <div class="prose" style="margin-inline:0">
+    <p>The generator, benchmark, deterministic verifier, diagnostic evaluation harness, and the QLoRA-SFT and GRPO notebooks are public at <a href="https://github.com/itswaseemsajjad/MechaVerify" target="_blank" rel="noopener">github.com/itswaseemsajjad/MechaVerify</a>. All datasets regenerate exactly from seeds. The paper PDF will be linked here once the arXiv preprint is live.</p>
+  </div>
+</section>
+</div>
+<nav class="paper-toc" aria-label="On this page">
+  <a href="#top">Top</a>
+  <a href="#highlights">Highlights</a>
+  <a href="#abstract">Abstract</a>
+  <a href="#method">Method</a>
+  <a href="#findings">Findings</a>
+  <a href="#results">Results</a>
+  <a href="#figures">Figures</a>
+</nav>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="big"><span>Let's build</span><span>something</span><span class="hl">GREAT!</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:thewaseemsajjad@gmail.com">thewaseemsajjad@gmail.com</a>
+        
+        <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener">linkedin.com/in/thewaseemsajjad</a>
+        <div class="foot-social">
+          <a href="https://www.upwork.com/freelancers/~0112a146f79656c9f9" target="_blank" rel="noopener" aria-label="Upwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.211 2.703 2.703a2.707 2.707 0 01-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.551 2.551 0 01-2.547 2.548 2.55 2.55 0 01-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+          <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="year">2026</span> Waseem Sajjad</span>
+      <span>Mechanical Engineer · Product Designer</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
