@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheelchair Lift Attachment — Waseem Sajjad</title>
+<meta name="description" content="A retrofittable device that helps manual-wheelchair users clear curbs, single steps, and everyday debris — without the weight penalty users dread.">
+<meta property="og:title" content="Wheelchair Lift Attachment — Waseem Sajjad">
+<meta property="og:description" content="A retrofittable device that helps manual-wheelchair users clear curbs, single steps, and everyday debris — without the weight penalty users dread.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,380;9..144,430;9..144,560&family=Inter:wght@400;500;600;650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Waseem</b> Sajjad</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="resume.html">Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="project">
+
+<section class="wrap p-head">
+  <a class="back" href="index.html">← All work</a>
+  <dl class="p-spec">
+    <div><dt>Year</dt><dd>2024</dd></div>
+    <div><dt>Discipline</dt><dd>Senior Capstone Design</dd></div>
+    <div><dt>Project</dt><dd>01 / 12</dd></div>
+  </dl>
+  <div class="p-title">
+    <h1>Wheelchair Lift Attachment</h1>
+    <p class="p-summary">A retrofittable device that helps manual-wheelchair users clear curbs, single steps, and everyday debris — without the weight penalty users dread.</p>
+  </div>
+</section>
+
+<section class="wrap p-hero">
+  <div class="plate plate--hero reveal"><img src="assets/media/wheelchair-lift-attachment/01_a0a50242-e5c1-4572-94fb-283f5f06dd26.png" alt="Wheelchair Lift Attachment" width="1326" height="994" fetchpriority="high" decoding="sync"></div>
+</section>
+
+<section class="wrap p-body">
+  <div class="p-rail"><span class="p-kicker">The project</span></div>
+  <div class="prose">
+    <p class="lede">In this year-long project for my Senior Capstone Design class, I have been working in a team of 3 Mechanical Engineering Seniors to design and build a device to be retrofitted to manual wheelchairs. See below for an in-depth description of our problem statement.</p><p>Note: This project is still in progress and is set to be completed by May 2024. As a result, this page is in progress and design choices and results may not yet be explained in full.</p><h3>Problem Statement</h3><p>Current users of manual, self-propelled wheelchairs have difficulty observing and avoiding small debris and obstacles in their path and traversing taller steps or curbs. We will develop a device that can be retrofitted to a standard manual wheelchair to overcome obstacles ranging from small debris to a single step. Our device will improve safety and accessibility for self-propelled wheelchair users.</p><h3>Target Benchmarks</h3><dl class="specs"><div><dt>Minor obstacles</dt><dd>1/8th in - 2 in tall</dd></div><div><dt>Step Size</dt><dd>4 in - 7 in</dd></div><div><dt>Obstacles</dt><dd>uneven sidewalks, twigs and small debris, indoor and outdoor applications.</dd></div><div><dt>Reliability</dt><dd>end of year prototype: 75-95%</dd></div><div><dt>Reliability</dt><dd>theoretical shipped product: 99.9%</dd></div><div><dt>Target cost</dt><dd>$400 (under 20% wheelchair cost)</dd></div></dl><p>Applicability of design solution was verified by Manual Wheelchair users at the Gaylord Hospital Sports Association</p><p>This project is split into two main assemblies. The first is the large step lift. This subassembly is responsible for getting a user over a curb or step that is between 4-7 inches in height. It is compromised of a linkage, a linear actuator, its attachment point to the chair, and its base on the ground. The current prototype is made of 80/20 in order to facilitate rapid testing and changing link lengths, and a smoother aluminum prototype is in progress.</p><p>The base will be replaces with a one way wheel  that will allow the user to roll forward, but not slip backwards as they lift onto the step.</p><p>A large portion of the work thus far on this section of the project has been in the design and analysis of the linear linkage in order to maximize lift and minimize friction with the ground, while maintaining as simple as a design as possible. Once of the critical design requirements was to ensure our attachment would be as light and small as possible, as manual wheelchair users are hyperaware of the extra weight they push and need to minimize unnecessary weight additions as much as possible.</p><h3>Large Step Lift</h3><dl class="specs"><div><dt>REs</dt><dd>Griffin Gharrity and Rowan Palmer</dd></div></dl><h3>Castor Wheel Subsystem</h3><dl class="specs"><div><dt>REs</dt><dd>Waseem Sajjad, Rohail Buksh, Mudabber Ahmed, and Hanzla Zafar</dd></div></dl><p>The second main subsystem of this project has been the design and construction of the castor wheel subsystem, which will passively roll over small obstacles that would normally stop the momentum of the chair and cause daily annoyances for the user. We chose to focus on creating as simple of a solution as possible, which resulted in a cam mechanism that is mechanically triggered by the obstacle and continuously wound with a constant force coil spring and trigger mechanism.</p><p>The Cam profile was determined using the CAMs toolbox in SolidWorks, and the coordinates and forces at each point were plotted in MATLAB. As this profile has a peak diameter of 8 inches, compared to the castor wheel's diameter of 4 inches, it is able to roll over small obstacles smoothly. This can be justified by examining how the majority of hospital wheelchair meant to be pushed have large castor wheels up to 8 inches in diameter. However, for the manual wheelchair user, maneuverability is a higher priority than the smoothness of experience, which is why manual wheelchairs have small castors of around 4 inches in diameter. Our solution seeks to give manual wheelchair users that smooth 8 inch diameter experience, but only when they need it.</p><p>In order to trigger the cam profile to drop down and roll through an obstacle, we have created a mechanical trigger system. When the front flap is pushed backwards, it will pull the (green) pawl forward, and release the constant force spring, which will pull the cam profile towards the ground. We are using springs with up to 20 usable rotations, so that a user may rewind the system at the end of the day and have the system function over any obstacle it encounters.</p><p>We will be implementing a user-friendly rewinding system for this spring within the next few weeks.</p><p>The next steps in this subsystem will be to manufacture the castor holder out of aluminum, and continue prototyping the mechanical trigger system until we are happy with the reliability of functionality.</p>
+    
+  </div>
+</section>
+
+<section class="wrap p-section">
+  <header class="p-sechead"><span class="p-kicker">Gallery</span><span class="p-count">12 images</span></header>
+  <div class="p-gallery" data-gallery>
+    <figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/02_197f3108-c0a7-453f-96df-f09b03e43ea5.jpg" data-caption="" aria-label="Enlarge image 1">
+        <img src="assets/media/wheelchair-lift-attachment/02_197f3108-c0a7-453f-96df-f09b03e43ea5.jpg" alt="Wheelchair Lift Attachment" width="3024" height="4032" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">01</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/03_d8ad5a87-6987-4b83-a911-e576f0628620.jpeg" data-caption="" aria-label="Enlarge image 2">
+        <img src="assets/media/wheelchair-lift-attachment/03_d8ad5a87-6987-4b83-a911-e576f0628620.jpeg" alt="Wheelchair Lift Attachment" width="727" height="1083" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">02</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/04_937d83af-0158-43e2-a860-e4acaa043987.gif" data-caption="Video of Early stage prototype lifting chair up a step." aria-label="Enlarge image 3">
+        <img src="assets/media/wheelchair-lift-attachment/04_937d83af-0158-43e2-a860-e4acaa043987.gif" alt="Video of Early stage prototype lifting chair up a step." width="640" height="360" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">03</span><span class="tile-c">Video of Early stage prototype lifting chair up a step.</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/05_78dea7df-e342-4f1f-a8d8-83fddf6218be.png" data-caption="Preliminary Linkage design" aria-label="Enlarge image 4">
+        <img src="assets/media/wheelchair-lift-attachment/05_78dea7df-e342-4f1f-a8d8-83fddf6218be.png" alt="Preliminary Linkage design" width="512" height="443" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">04</span><span class="tile-c">Preliminary Linkage design</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/06_080b441f-9077-46d6-9697-e2b9ea91e11b.gif" data-caption="Kinematic Analysis of Linkage was performed using MATLAB" aria-label="Enlarge image 5">
+        <img src="assets/media/wheelchair-lift-attachment/06_080b441f-9077-46d6-9697-e2b9ea91e11b.gif" alt="Kinematic Analysis of Linkage was performed using MATLAB" width="484" height="192" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">05</span><span class="tile-c">Kinematic Analysis of Linkage was performed using MATLAB</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/07_e207e1d1-81ff-4f43-b9a5-aead356d8d69.jpeg" data-caption="Still of the early prototype of the rear lift" aria-label="Enlarge image 6">
+        <img src="assets/media/wheelchair-lift-attachment/07_e207e1d1-81ff-4f43-b9a5-aead356d8d69.jpeg" alt="Still of the early prototype of the rear lift" width="739" height="1600" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">06</span><span class="tile-c">Still of the early prototype of the rear lift</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/09_a68db233-2e43-47d0-ab29-48aabb3154fc.png" data-caption="Castor Holder CAD - 3D printed prototype" aria-label="Enlarge image 7">
+        <img src="assets/media/wheelchair-lift-attachment/09_a68db233-2e43-47d0-ab29-48aabb3154fc.png" alt="Castor Holder CAD - 3D printed prototype" width="1274" height="976" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">07</span><span class="tile-c">Castor Holder CAD - 3D printed prototype</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/10_5b3e292c-2782-481d-8c5f-95f62c70a8fd.gif" data-caption="Test of cam and trigger mechanism, showed good proof of concept and we moved forward with this design." aria-label="Enlarge image 8">
+        <img src="assets/media/wheelchair-lift-attachment/10_5b3e292c-2782-481d-8c5f-95f62c70a8fd.gif" alt="Test of cam and trigger mechanism, showed good proof of concept and we moved forward with this design." width="494" height="412" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">08</span><span class="tile-c">Test of cam and trigger mechanism, showed good proof of concept and we moved forward with this design.</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/11_2279e34a-2581-4870-bb1b-fd99167177c0.png" data-caption="Preliminary CAD design to test trigger mechanism." aria-label="Enlarge image 9">
+        <img src="assets/media/wheelchair-lift-attachment/11_2279e34a-2581-4870-bb1b-fd99167177c0.png" alt="Preliminary CAD design to test trigger mechanism." width="512" height="448" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">09</span><span class="tile-c">Preliminary CAD design to test trigger mechanism.</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/12_20cdf88b-238b-41a3-93b8-5977a8d646b9.gif" data-caption="Test of trigger mechanism with constant force spring, independent of chair." aria-label="Enlarge image 10">
+        <img src="assets/media/wheelchair-lift-attachment/12_20cdf88b-238b-41a3-93b8-5977a8d646b9.gif" alt="Test of trigger mechanism with constant force spring, independent of chair." width="306" height="293" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">10</span><span class="tile-c">Test of trigger mechanism with constant force spring, independent of chair.</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/13_ad5d866b-3a4e-498e-b3dd-e974902c680e.jpg" data-caption="Metal Castor holder that was originally on wheelchair." aria-label="Enlarge image 11">
+        <img src="assets/media/wheelchair-lift-attachment/13_ad5d866b-3a4e-498e-b3dd-e974902c680e.jpg" alt="Metal Castor holder that was originally on wheelchair." width="1920" height="2560" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">11</span><span class="tile-c">Metal Castor holder that was originally on wheelchair.</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/wheelchair-lift-attachment/14_0ed2003d-a5b9-43d0-8a65-73fd0fb0cb11.jpg" data-caption="most recent full prototype, using wood cam profiles and 3D printed castor holder." aria-label="Enlarge image 12">
+        <img src="assets/media/wheelchair-lift-attachment/14_0ed2003d-a5b9-43d0-8a65-73fd0fb0cb11.jpg" alt="most recent full prototype, using wood cam profiles and 3D printed castor holder." width="1920" height="2560" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">12</span><span class="tile-c">most recent full prototype, using wood cam profiles and 3D printed castor holder.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap p-section">
+  <header class="p-sechead"><span class="p-kicker">Film</span><span class="p-count">02 clips</span></header>
+  <div class="p-films">
+    <figure class="film reveal">
+      <div class="plate plate--film"><video controls preload="none" poster="assets/media/wheelchair-lift-attachment/video_DREXHWtNTE6_poster.jpg">
+        <source src="assets/media/wheelchair-lift-attachment/video_DREXHWtNTE6_576p.mp4" type="video/mp4">
+      </video></div>
+      
+    </figure>
+<figure class="film reveal">
+      <div class="plate plate--film"><video controls preload="none" poster="assets/media/wheelchair-lift-attachment/video_MxQYWTAwoXn_poster.jpg">
+        <source src="assets/media/wheelchair-lift-attachment/video_MxQYWTAwoXn_576p.mp4" type="video/mp4">
+      </video></div>
+      <figcaption>Video of Functioning Trigger Mechanism on Castor Holder printed component of assembly.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <nav class="p-next" aria-label="Project navigation">
+    <a class="p-next-link" href="kinetic-sculpture.html">
+      <span class="p-kicker">Next project</span>
+      <span class="p-next-title">Kinetic Sculpture</span>
+    </a>
+    <a class="p-all" href="index.html">All work</a>
+  </nav>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="big"><span>Let's build</span><span>something</span><span class="hl">GREAT!</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:thewaseemsajjad@gmail.com">thewaseemsajjad@gmail.com</a>
+        <a href="tel:+13177690147">317-769-0147</a>
+        <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener">linkedin.com/in/thewaseemsajjad</a>
+        <div class="foot-social">
+          <a href="https://www.upwork.com/freelancers/~0112a146f79656c9f9" target="_blank" rel="noopener" aria-label="Upwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.211 2.703 2.703a2.707 2.707 0 01-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.551 2.551 0 01-2.547 2.548 2.55 2.55 0 01-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+          <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="year">2026</span> Waseem Sajjad</span>
+      <span>Mechanical Engineer · Product Designer</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

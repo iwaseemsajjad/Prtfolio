@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic Sculpture — Waseem Sajjad</title>
+<meta name="description" content="A gravity-driven wooden kinetic sculpture, designed, geared, and motion-analyzed end-to-end in SolidWorks.">
+<meta property="og:title" content="Kinetic Sculpture — Waseem Sajjad">
+<meta property="og:description" content="A gravity-driven wooden kinetic sculpture, designed, geared, and motion-analyzed end-to-end in SolidWorks.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,380;9..144,430;9..144,560&family=Inter:wght@400;500;600;650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Waseem</b> Sajjad</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="resume.html">Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="project">
+
+<section class="wrap p-head">
+  <a class="back" href="index.html">← All work</a>
+  <dl class="p-spec">
+    <div><dt>Year</dt><dd>2023</dd></div>
+    <div><dt>Discipline</dt><dd>MENG 400 · Computer-Aided Engineering</dd></div>
+    <div><dt>Project</dt><dd>02 / 12</dd></div>
+  </dl>
+  <div class="p-title">
+    <h1>Kinetic Sculpture</h1>
+    <p class="p-summary">A gravity-driven wooden kinetic sculpture, designed, geared, and motion-analyzed end-to-end in SolidWorks.</p>
+  </div>
+</section>
+
+<section class="wrap p-hero">
+  <div class="plate plate--hero reveal"><img src="assets/media/kinetic-sculpture/02_5a168a5d-590d-4444-be06-a0105acf1313.png" alt="Kinetic Sculpture" width="1804" height="1156" fetchpriority="high" decoding="sync"></div>
+</section>
+
+<section class="wrap p-body">
+  <div class="p-rail"><span class="p-kicker">The project</span></div>
+  <div class="prose">
+    <p class="lede">This project was completed as a final project for the class MENG 400: Computer Aided Engineering. As a final project, we were allowed to explore a topic of interest to us, so long as the resulting CAD assembly utilized the SolidWorks design and analysis tools we learned throughout this semester. I chose to design and build a wooden kinetic sculpture inspired by those created by David Roy and others. In this process, I used SolidWorks Motion Studies as well as Static Analysis in order to give myself as accurate of a simulation as possible to how this sculpture would move when it is constructed.</p><p>Note: This will be a gravity driven sculpture, and a string and weight will be attached to the drum shown on the righthand side of the sculpture. For this analysis, a torque was applied to this drum to simulate the weight drop.</p><h2>Explanation of Design &amp; Analysis</h2><h3>Material Selection</h3><p>To begin the design of this sculpture, I knew I wanted to make it out of wood. This means that I expect all parts to be made from a balsa plywood, as this will allow me to decrease the likelihood of deformities while ensuring a beautiful end product. However, I do plan on making all axes out of stainless steel rods, as this will allow me to reduce my friction as much as possible at any wood to metal points. Therefore, in SolidWorks, I chose Balsa or 6061-T6 (SS) for every part with the exception of the back plate and front support, which will be made from Mahogany in order to create a contrasting finish.</p><h3>Gear Train</h3><p>In order to design a kinetic sculpture, I began by using an online software to determine a cycloidal gear profile for a 2:1 ratio as I knew that I would not want my weight on the same axis as the rest of the sculpture. I did copious amounts of online research on kinetic sculptures, but to condense this, I found that cycloidal gear profiles are best when using wood as they create less friction that a typical involute gear profile would. In order to size these gears I worked my way backwards from the size that I wanted the entire sculpture to be. I wanted the largest moving piece to be around a foot in diameter, so I chose to make the back plate a diameter of 8 inches. This meant that the center to center distance between the pinion and wheel gear was 3 inches. I used that combined with the fact that I wanted the pinion gear to have 8 teeth (this is generally the smallest you can go with a cycloidal gear profile) to define the gear module and formulate the 2D profiles in an online calculator. From this, I simply extruded them.</p><h3>Support Plates</h3><p>Next, I created the back plate to be 8 inches in diameter and created holes to match the gear train and ensured there was an additional cut out in the back for a nut or bearing to be added. Since I knew the assembly would need more support than merely a back plate, I designed the front support to be a 6 inch diameter circle with a hole to the main axis (which goes through the pinion gear).</p><h3>Impulse Mechanism &amp; Creation of Dummy Assembly</h3><p>After this, I spent a while on the impulse mechanism. The mechanism used in my sculpture was inspired by that which I found in a YouTube video and I initially used photos from this video in order to try and imitate the L shape of the pawls. These images can be found in the sketches of the pawl part. Based on the same video, I also estimated the distance from the main axis to the center of rotation of the pawl as well as to the stopper pin (yellow circle) and spinner pin (red circle). Then, I assembled this impulse mechanism into an assembly with a dummy block to represent the front sculptural piece that I had not yet designed. (This is also when I created the circle brace part that attached the front support to the back plate as a new part within the dummy assembly).</p><p>At this point in the process, I was using coincident mates and hinge mates but had not yet added any friction or load bearing forces. It is also important to note that I played with the input torque at this stage of my design until settling at 5inlb. I will elaborate on this in the complete assembly section of my design explanation. When I tried to run an initial motion study in this assembly, I ran into loads of issues and had to go back to the drawing board to modify the impulse mechanism dimensions. Using the range of motion in the modeling portion, I first adjusted the diameter of the interior circle of the piece that the pawls are mounted on (green circle). I began with a 1 in diameter as a rough estimate and eventually refined it to 1.25 inches. From there, I played with the 2D profile of the pawls – specifically the interior curve. By fine-tuning this I was able to get the range of motion of the pawl to a place where I thought it would likely work in a motion study. However, when I then tried to run the motion study again, I ran into issues with the stopper pin and spinner pin. The spinner pin was not hitting the pawls but if I brought the stopper pin in anymore, I did not think the pawl would be able to successfully get by. By reducing the diameters of both pins to 0.125 inches and modifying their distance from the main axis, I was able to get them to a place where the spinner pin just barely scraped by the stopper pin and also was able to hit the pawl to create the impulse movement. This refinement process definitely took the longest and was the most difficult to carefully adjust to a point where it worked in the motion study.</p><p>To create the motion studies in the dummy assembly, I used gravity, an input torque of 5inlbs, and solid body contacts between the pawls, the stopper pin, the spinner pin, the pawl circle and between the pinion and wheel gears. I also ensured that precise contacts were on and increased the frames per second to at least 100.</p><h3>Creation of Front Sculpture Assembly</h3><p>Once I had achieved a functional motion study in the dummy assembly, I moved on to designing the front portion of the sculpture. I knew that I wanted to have a main wheel that had several smaller wheels attached to it and began my design from there. I also knew I wanted to create patterns in it, and started by making several sketches, as shown below.</p><p>Based on these sketches I designed all three pieces and placed them into a full assembly, where I created a motion study to see if I liked the way they moved. I was not happy with how they initially turned out, especially with the smallest piece. I changed that to be what it is now – a circle reminiscent of the sun and reran the motion study to see if I liked that change better. However, I was not happy with the design until I added a second middle wheel that was a reflection of the original, and also had adjusted the diameters of all three pieces. Since the front middle wheel is attached to the smallest piece, it has a different balance than the back middle piece, and as a result the design displayed interesting patterns, which was exactly what I was hoping to achieve from this sculpture. The total mass of this refined front section was 0.07 pounds, which is slightly less than the mass of the dummy spinner &amp; weight I used in the dummy assembly (which was 0.11 pounds). When I build this sculpture, I plan to add counterweights into the front piece in order to simulate the mass of the dummy assembly so that I can make sure all my loads and impulse mechanism will function as desired. By doing so, I am also able to say that I believe the dummy assembly will be a closer reflection to the actual sculpture than the complete assembly in regards to loadings on the impulse mechanism and drive train.</p><h3>Creation of Complete Assembly</h3><p>Finally, I made a copy of the dummy assembly and replaced the dummy spinner with the front visual assembly. While theoretically, it should have immediately been able to run the original motion study, I had a significant amount of issues getting it to run. Furthermore, even when I was able to get an initial test to run, I had to do it without precise contacts and at a low frame rate of 50 frames per second. This is where this assembly was at when I presented it on December 11th. After the presentations, I continued to try and refine this assembly and eventually on December 16th I was able to get it to run at a frame rate of 300 frames per second and an input torque of 5inlb with precise contacts. Thanks to Professor Long, I was able to realize that my original torque input of 5 inlb was slightly too high as in practice, I would like it to run at 0.25x speed, or with a torque of 1.25inlb. Due to time constraints, I was unable to rerun my motion analyses with these torques, and even if I were to do so, I would then have to extend the time window to be 4x as long in order to see the same amount of motion. Therefore, for the purposes of this assignment I feel it is reasonable to continue with the torque of 5inlb. If my static analyses have a high enough factor of safety at this speed, then they will certainly be strong enough at a lower speed.</p><p>It is also important to note that I used this complete assembly for a motion profile only, and since I expect to add weights when I create this sculpture, I will be using the Dummy Assembly for analysis of loading and friction. As a result, the mates in this assembly do not contain load bearing forces or friction.</p><p>Ultimately, the two motion studies worth seeing in this assembly are Motion Study 2 and Final Motion Study. In Motion Study 2, I was able to get the frames per second up to 100 and go for 2.5 seconds. Then, in the Final Motion Study, I ran a copy of Motion Study 2 again at a frame rate of 300 frames per second for 1.5 seconds. In both of these studies, precise contacts were applied. However, due to the time it took to load these relatively short studies of 1-3 seconds, as well as how well the full front sculpture maintained its momentum in comparison to the dummy assembly, I was unable to reach a point where I was able to see the “kick-back” of the impulse mechanism. This is an additional reason why I felt it was wiser to use the dummy assembly to perform static analyses on individual parts in the assembly.</p><h3>Further Refinement of Dummy Assembly</h3><p>At this point I returned to the Dummy Assembly and added analysis components to every hinge and concentric mate. I ensured all joint dimensions were correct and used a friction coefficient of 0.1, which based on my research was typical for wood to steel contact. I also used this coefficient where wood to wood contact occurred even though this is slightly lower than the typical coefficient of ~0.25 for wood to wood contact. This is because I predict that I will sand the pieces of this sculpture down to the point where there is the slightest level of clearance between pieces, which this assembly does not account for.</p><p>With all these refined mates, I reran “Motion Study 4” and created result plots for several different Reaction Forces. The three most likely points of failure that I wished to run static analysis on were the Main Axis, Side Axis, and Stopper Pin. I used the magnitude of the reaction force for either hinge mates or concentric mates which I felt were most applicable/would result in the highest loading for the cylinder. For some of these parts, I made reaction force plots for several different mates they were involved in to try and determine which contained the highest mean force loads, then used the corresponding frame for their static analysis.</p><h3>Static Analysis</h3><p>Finally, after exporting the frames of the force loads to the main axis, side axis, and stopper pins, I ran the static analysis in the individual parts. Since all three parts used simple geometry, I did not feel there would be any benefit to refining the mesh. Ultimately, all the factors of safety were above 1,000, which leaves me very confident in the strength of this assembly as a whole. Below are the results for the FOS plots for the main axis, side axis, and stopper pin, from left to right.</p><h3>Evaluation of Analysis Results</h3><p>Based on the design process and results articulated above, I ultimately do believe in my results. While I did have to use the dummy assembly for my analysis rather than the complete assembly, I feel that the mass balance in the dummy assembly will be a more accurate representation of what the physical assembly will be. Also, due to the large factors of safety in my design, I have full faith that this assembly will be both structurally sound and that the impulse mechanism will run the way I wish it to.</p>
+    
+  </div>
+</section>
+
+<section class="wrap p-section">
+  <header class="p-sechead"><span class="p-kicker">Gallery</span><span class="p-count">10 images</span></header>
+  <div class="p-gallery" data-gallery>
+    <figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/03_11cf34b4-5e0b-4a99-a06a-8036498de9e6.png" data-caption="" aria-label="Enlarge image 1">
+        <img src="assets/media/kinetic-sculpture/03_11cf34b4-5e0b-4a99-a06a-8036498de9e6.png" alt="Kinetic Sculpture" width="1308" height="906" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">01</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/04_8c882686-9619-4c2d-843c-f5bfe6245f2b.png" data-caption="" aria-label="Enlarge image 2">
+        <img src="assets/media/kinetic-sculpture/04_8c882686-9619-4c2d-843c-f5bfe6245f2b.png" alt="Kinetic Sculpture" width="352" height="282" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">02</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/05_fe89765f-9f99-4170-92e3-e12788a563ea.png" data-caption="" aria-label="Enlarge image 3">
+        <img src="assets/media/kinetic-sculpture/05_fe89765f-9f99-4170-92e3-e12788a563ea.png" alt="Kinetic Sculpture" width="530" height="468" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">03</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/06_bc450e0e-df10-4f0e-8b4f-1e721513bafd.png" data-caption="" aria-label="Enlarge image 4">
+        <img src="assets/media/kinetic-sculpture/06_bc450e0e-df10-4f0e-8b4f-1e721513bafd.png" alt="Kinetic Sculpture" width="256" height="324" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">04</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/07_ff1339c5-9bc3-4e34-9b1a-0177ff71b195.png" data-caption="" aria-label="Enlarge image 5">
+        <img src="assets/media/kinetic-sculpture/07_ff1339c5-9bc3-4e34-9b1a-0177ff71b195.png" alt="Kinetic Sculpture" width="262" height="320" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">05</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/08_1b5b3c49-59e6-41bc-a59c-3155c582f2e8.png" data-caption="" aria-label="Enlarge image 6">
+        <img src="assets/media/kinetic-sculpture/08_1b5b3c49-59e6-41bc-a59c-3155c582f2e8.png" alt="Kinetic Sculpture" width="1030" height="966" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">06</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/09_6b09faf2-541b-4174-a594-2283f53c2f56.png" data-caption="" aria-label="Enlarge image 7">
+        <img src="assets/media/kinetic-sculpture/09_6b09faf2-541b-4174-a594-2283f53c2f56.png" alt="Kinetic Sculpture" width="300" height="284" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">07</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/10_edbe3fe7-e212-4e43-9dd1-ce18f014ec6a.png" data-caption="" aria-label="Enlarge image 8">
+        <img src="assets/media/kinetic-sculpture/10_edbe3fe7-e212-4e43-9dd1-ce18f014ec6a.png" alt="Kinetic Sculpture" width="282" height="360" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">08</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/11_ee087c25-f823-435a-8954-9394858868fd.png" data-caption="" aria-label="Enlarge image 9">
+        <img src="assets/media/kinetic-sculpture/11_ee087c25-f823-435a-8954-9394858868fd.png" alt="Kinetic Sculpture" width="270" height="352" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">09</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/media/kinetic-sculpture/12_87a302ed-fdff-465a-a8fe-30695344e34f.png" data-caption="" aria-label="Enlarge image 10">
+        <img src="assets/media/kinetic-sculpture/12_87a302ed-fdff-465a-a8fe-30695344e34f.png" alt="Kinetic Sculpture" width="350" height="316" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">10</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap p-section">
+  <header class="p-sechead"><span class="p-kicker">Film</span><span class="p-count">02 clips</span></header>
+  <div class="p-films">
+    <figure class="film reveal">
+      <div class="plate plate--film"><video controls preload="none" poster="assets/media/kinetic-sculpture/video_HwqwbI3RBAf_poster.jpg">
+        <source src="assets/media/kinetic-sculpture/video_HwqwbI3RBAf_576p.mp4" type="video/mp4">
+      </video></div>
+      
+    </figure>
+<figure class="film reveal">
+      <div class="plate plate--film"><video controls preload="none" poster="assets/media/kinetic-sculpture/video_RGjPNMJy3Lm_poster.jpg">
+        <source src="assets/media/kinetic-sculpture/video_RGjPNMJy3Lm_576p.mp4" type="video/mp4">
+      </video></div>
+      
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <nav class="p-next" aria-label="Project navigation">
+    <a class="p-next-link" href="art-drawing-collage.html">
+      <span class="p-kicker">Next project</span>
+      <span class="p-next-title">Art: Drawing &amp; Collage</span>
+    </a>
+    <a class="p-all" href="index.html">All work</a>
+  </nav>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="big"><span>Let's build</span><span>something</span><span class="hl">GREAT!</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:thewaseemsajjad@gmail.com">thewaseemsajjad@gmail.com</a>
+        <a href="tel:+13177690147">317-769-0147</a>
+        <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener">linkedin.com/in/thewaseemsajjad</a>
+        <div class="foot-social">
+          <a href="https://www.upwork.com/freelancers/~0112a146f79656c9f9" target="_blank" rel="noopener" aria-label="Upwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.211 2.703 2.703a2.707 2.707 0 01-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.551 2.551 0 01-2.547 2.548 2.55 2.55 0 01-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+          <a href="https://www.linkedin.com/in/thewaseemsajjad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="year">2026</span> Waseem Sajjad</span>
+      <span>Mechanical Engineer · Product Designer</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
