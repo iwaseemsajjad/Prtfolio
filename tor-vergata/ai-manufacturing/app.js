@@ -80,7 +80,7 @@ function update() {
   drawMaps();
   const paper = $('which').value === 'paper', t = paper ? pts.filter(p => p.test) : pts, yes = t.filter(p => p.pcg), no = t.filter(p => !p.pcg);
   const miss = yes.filter(p => !p.says).length, fa = no.filter(p => p.says).length, gr = no.filter(p => !p.says).map(p => Math.abs(p.gp - p.grain));
-  $('condStats').innerHTML = table([paper ? 'Test points' : 'Points', 'Defects', 'Missed', 'False alarms', 'Mean grain size error'],
+  $('condStats').innerHTML = table([paper ? 'Test points' : 'Points', 'Defects', 'Missed', 'False alarms', 'Grain size MAE'],
     [[t.length.toLocaleString('en'), yes.length.toLocaleString('en'), yes.length ? `${miss} (${pct(miss / yes.length)})` : '–', `${fa} (${pct(fa / no.length)})`, gr.length ? (gr.reduce((a, b) => a + b) / gr.length).toFixed(1) + ' µm' : '–']]);
   if (!picked) { const q = pts.filter(v => v.test && !v.pcg), p = q[Math.floor(q.length / 4)]; picked = p; ctl1.forEach((c, i) => c.set(p.x[i])); drawMaps(); showPoint(p.x, p); }
 }

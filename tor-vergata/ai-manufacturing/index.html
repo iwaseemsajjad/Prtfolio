@@ -42,7 +42,7 @@ University of Rome Tor Vergata, December 2026</p>
 <p class="cap">Table 2. Grain size, test points without the defect (3,648 points).</p>
 <!-- table:grain --><table><thead><tr><th></th><th>MSE (µm²)</th><th>MAPE</th><th>Within 25%</th></tr></thead><tbody><tr><td>Network B</td><td class="n">10.38</td><td class="n">11.2%</td><td class="n">91.0%</td></tr><tr><td>Paper, neural network</td><td class="n">9.77</td><td class="n">10.9%</td><td class="n">91.1%</td></tr><tr><td>Paper, analytical model</td><td class="n">48.3</td><td class="n">22.7%</td><td class="n">59.1%</td></tr></tbody></table><!-- /table:grain -->
 
-<p>Network B is very close to the paper. Network A with normal training has the same accuracy as the paper but misses many more defects. With equal class weights it misses 6.2% of the defects but gives 7.3% false alarms. The paper's text swaps the two error rates of its Fig. 14 confusion matrix. Table 1 uses the values of the matrix.</p>
+<p>Network B is very close to the paper. Network A with normal training has the same accuracy as the paper but misses many more defects. With equal class weights it misses 6.2% of the defects but gives 7.3% false alarms. The paper's text swaps the two error rates of its Fig. 14 confusion matrices. Table 1 uses the values of the matrices.</p>
 
 <div class="figs">
 <figure><img src="figures/extrusion_defect.png" alt="Confusion chart of network A on the test set" width="960" height="782" loading="lazy"><figcaption>Figure 1. Network A with equal class weights on the test set.</figcaption></figure>
@@ -56,7 +56,7 @@ University of Rome Tor Vergata, December 2026</p>
 <p class="cap">Table 3. Each press setting tested with networks trained without it. Profile A was extruded with billets at 450 and 500 &deg;C, profile B at 500 &deg;C.</p>
 <!-- table:unseen --><table class="wide"><thead><tr><th>Profile, billet, ram speed</th><th>Points</th><th>Defects</th><th>Missed</th><th>False alarms</th><th>Grain size within 25%</th></tr></thead><tbody><tr><td>A, 450 °C, 2 mm/s</td><td class="n">2,955</td><td class="n">1</td><td class="n">100.0%</td><td class="n">0.0%</td><td class="n">61.3%</td></tr><tr><td>A, 450 °C, 5 mm/s</td><td class="n">2,939</td><td class="n">487</td><td class="n">57.9%</td><td class="n">8.1%</td><td class="n">56.5%</td></tr><tr><td>A, 450 °C, 10 mm/s</td><td class="n">2,955</td><td class="n">881</td><td class="n">8.5%</td><td class="n">11.4%</td><td class="n">33.7%</td></tr><tr><td>A, 500 °C, 2 mm/s</td><td class="n">2,931</td><td class="n">0</td><td class="n">–</td><td class="n">2.5%</td><td class="n">48.1%</td></tr><tr><td>A, 500 °C, 5 mm/s</td><td class="n">2,931</td><td class="n">473</td><td class="n">9.7%</td><td class="n">18.9%</td><td class="n">38.6%</td></tr><tr><td>A, 500 °C, 10 mm/s</td><td class="n">2,928</td><td class="n">1,042</td><td class="n">0.7%</td><td class="n">50.0%</td><td class="n">65.9%</td></tr><tr><td>B, 500 °C, 2 mm/s</td><td class="n">1,034</td><td class="n">80</td><td class="n">100.0%</td><td class="n">0.1%</td><td class="n">30.6%</td></tr><tr><td>B, 500 °C, 5 mm/s</td><td class="n">1,029</td><td class="n">216</td><td class="n">11.1%</td><td class="n">39.4%</td><td class="n">39.4%</td></tr><tr><td>B, 500 °C, 10 mm/s</td><td class="n">1,028</td><td class="n">476</td><td class="n">5.7%</td><td class="n">9.2%</td><td class="n">68.5%</td></tr><tr><td>B, 500 °C, 15 mm/s</td><td class="n">1,035</td><td class="n">395</td><td class="n">3.0%</td><td class="n">19.5%</td><td class="n">70.5%</td></tr><tr><td>B, 500 °C, 20 mm/s</td><td class="n">1,038</td><td class="n">337</td><td class="n">3.6%</td><td class="n">13.4%</td><td class="n">70.5%</td></tr><tr><td>All settings</td><td class="n">22,803</td><td class="n">4,388</td><td class="n">12.9%</td><td class="n">13.6%</td><td class="n">51.2%</td></tr></tbody></table><!-- /table:unseen -->
 
-<p>The results are much worse than with the random split. Over all settings 12.9% of the defects are missed and only 51.2% of the grain sizes are within 25%. The worst case is profile B at 2 mm/s, where all 80 defects are missed. At 2 mm/s profile A has only one defect point, so the training data contain almost no defects at this speed. The networks predict well for settings they were trained on. For a new setting they need measured data from that setting first.</p>
+<p>The results are much worse than with the random split. Over all settings 12.9% of the defects are missed and only 51.2% of the grain sizes are within 25%. The worst case is profile B at 2 mm/s, where all 80 defects are missed. At 2 mm/s profile A has only one defect point, so the training data contain almost no defects at this speed. For a new setting the networks need measured data from that setting first.</p>
 
 <h3>Interactive test</h3>
 
@@ -89,7 +89,7 @@ University of Rome Tor Vergata, December 2026</p>
 
 <p>The dataset has 150 photos of a checkered fabric with no defect, a line or a circle. The photos come from five scenes. In every scene each class was photographed ten times with almost no change between the shots. A random split would put near copies of the same photo in training and test, so we always tested on a whole scene. We trained five networks, each without one scene, and tested each one on the scene it had not seen.</p>
 
-<p>We used a small convolutional network with an input of 192&nbsp;&times;&nbsp;192 pixels. It has five convolution layers, each followed by batch normalisation and ReLU. A global max pooling layer, a fully connected layer and a softmax layer give the three classes. The training photos were randomly rotated by up to 20&deg; and mirrored. They were also shifted by up to 20 pixels and scaled by 0.9 to 1.1. Training used Adam for 40 epochs.</p>
+<p>We used a small convolutional network with an input of 192&nbsp;&times;&nbsp;192 pixels. It has five convolution layers, each followed by batch normalisation and ReLU. The first convolution has a stride of 2, and three 2&nbsp;&times;&nbsp;2 max pooling layers reduce the size further. A global max pooling layer, a fully connected layer and a softmax layer give the three classes. The training photos were randomly rotated by up to 20&deg; and mirrored. They were also shifted by up to 20 pixels and scaled by 0.9 to 1.1. Training used Adam for 40 epochs.</p>
 
 <p class="cap">Table 4. Fabric photos from the scene left out of training.</p>
 <!-- table:fabric --><table><thead><tr><th>Scene left out</th><th>Correct</th><th>Lowest score for the true class</th></tr></thead><tbody><tr><td>1</td><td class="n">30 of 30</td><td class="n">0.978</td></tr><tr><td>2</td><td class="n">30 of 30</td><td class="n">0.993</td></tr><tr><td>3</td><td class="n">30 of 30</td><td class="n">0.937</td></tr><tr><td>4</td><td class="n">30 of 30</td><td class="n">0.983</td></tr><tr><td>5</td><td class="n">30 of 30</td><td class="n">0.921</td></tr><tr><td>All</td><td class="n">150 of 150</td><td class="n">0.921</td></tr></tbody></table><!-- /table:fabric -->
@@ -103,11 +103,11 @@ University of Rome Tor Vergata, December 2026</p>
 <h3>Interactive test</h3>
 
 <div class="try" id="try2">
-<p class="howto">Each example photo is classified by the network trained without its scene. An uploaded photo is classified by the average output of the five networks.</p>
+<p class="howto">Each example photo is classified by the network trained without its scene. Any other photo is classified by the average output of the five networks.</p>
 <div class="two fabric">
 <div>
 <div id="thumbs"></div>
-<p class="upload"><label for="file">Upload a photo</label> <input type="file" id="file" accept="image/*"></p>
+<p class="upload"><label for="file">Load a photo</label> <input type="file" id="file" accept="image/*"></p>
 </div>
 <div>
 <div id="verdict"></div>
@@ -133,7 +133,7 @@ University of Rome Tor Vergata, December 2026</p>
 <figure><img src="figures/electroplating_test_resistivity.png" alt="Predicted against measured resistivity" width="739" height="758" loading="lazy"><figcaption>Figure 5. Resistivity, predicted against measured.</figcaption></figure>
 </div>
 
-<p>Thickness is predicted very well. Resistivity is much harder. The best network has only two neurons and explains 59% of the variance. Larger networks did worse in cross-validation. The rest of the variance is probably noise, or it depends on something that is not in the data.</p>
+<p>Thickness is predicted with R² = 0.994. Resistivity is much harder. The best network has only two neurons and explains 59% of the variance. Larger networks did worse in cross-validation. The rest of the variance is probably noise, or it depends on something that is not in the data.</p>
 
 <h3>Interactive test</h3>
 
