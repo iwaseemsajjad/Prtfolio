@@ -8,7 +8,7 @@ a { color: #0645ad; }
 .by { color: #333; margin-bottom: 20px; }
 .toc { margin: 4px 0 0; padding-left: 22px; }
 
-/* tables and figures, as in a report */
+/* tables and figures */
 .cap { margin: 20px 0 4px; font-size: 15.5px; }
 table { border-collapse: collapse; margin: 0 0 18px; font-size: 15.5px; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; }
 th, td { padding: 4px 16px 4px 0; text-align: left; vertical-align: top; }
@@ -23,7 +23,7 @@ table.wide td:first-child { white-space: nowrap; }
 .figs img { width: 100%; height: auto; display: block; }
 figcaption { font-size: 15px; margin-top: 3px; }
 
-/* the parts you can use */
+/* interactive sections */
 .try { border: 1px solid #aaa; padding: 14px 18px 16px; margin: 8px 0 10px; }
 .howto { font-size: 16px; }
 label { font-size: 15.5px; }
@@ -60,7 +60,6 @@ input[type=range] { accent-color: #0072bd; }
 .bars .on i { background: #0072bd; }
 .plot { margin: 14px 0 0; }
 .plot canvas { width: 100%; max-width: 520px; display: block; }
-footer { margin-top: 50px; padding-top: 8px; border-top: 1px solid #888; font-size: 15px; color: #333; }
 button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible, a:focus-visible { outline: 2px solid #0072bd; outline-offset: 2px; }
 
 @media (max-width: 760px) {

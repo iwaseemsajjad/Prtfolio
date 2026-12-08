@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neural networks for three manufacturing datasets</title>
-<meta name="description" content="Project for AI Applications in Manufacturing, University of Rome Tor Vergata. Three neural networks trained in MATLAB that you can try in the browser.">
+<meta name="description" content="Project for AI Applications in Manufacturing, University of Rome Tor Vergata. Neural networks trained in MATLAB on extrusion, fabric and electroplating data.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@ AI Applications in Manufacturing, Prof. Gabriele Baiocco<br>
 University of Rome Tor Vergata, December 2026</p>
 </header>
 
-<p>This page goes with our project report. The course proposed four projects and we did three of them. For each dataset we trained neural networks in MATLAB R2026b and tested them on data they had not seen during training. The trained networks were then exported from MATLAB, so the same networks run on this page and you can try them yourself.</p>
+<p>We trained neural networks in MATLAB R2026b for three of the four proposed projects. Every network was tested on data held out from training. The report gives the full method and results. Each section below ends with an interactive test of the trained networks.</p>
 
 <p id="files"><a href="files/Project-report.pdf">Report (PDF)</a> &nbsp;&middot;&nbsp; <a href="files/matlab-code.zip">MATLAB code</a></p>
 
@@ -34,7 +34,7 @@ University of Rome Tor Vergata, December 2026</p>
 
 <p>The data come from the paper by Negozio, Donati and Lutey (<a href="https://doi.org/10.1038/s41598-025-94884-4">Scientific Reports, 2025</a>). There are 22,803 points on the cross-sections of extruded AA6082 profiles, taken from 11 press settings. Each point has eight values from a process simulation, for example exit temperature, strain and strain rate. It also has the measured grain size and whether a peripheral coarse grain (PCG) defect was found there.</p>
 
-<p>We rebuilt the two networks of the paper. Network A has one hidden layer of 22 ReLU neurons and says whether the defect is present. Network B has two hidden layers of 20 sigmoid neurons and predicts the grain size where there is no defect. As in the paper, both were trained on a random 80% of the points and tested on the other 20%. Only 19% of the points have the defect, so we also trained network A with both classes weighted equally.</p>
+<p>We rebuilt the two networks of the paper. Network A has one hidden layer of 22 ReLU neurons and predicts whether the defect is present. Network B has two hidden layers of 20 sigmoid neurons and predicts the grain size where there is no defect. As in the paper, both were trained on a random 80% of the points and tested on the other 20%. Only 19% of the points have the defect, so we also trained network A with both classes weighted equally.</p>
 
 <p class="cap">Table 1. PCG defect, test set (4,560 points).</p>
 <!-- table:defect --><table><thead><tr><th></th><th>Missed defects</th><th>False alarms</th><th>Accuracy</th></tr></thead><tbody><tr><td>Network A, normal training</td><td class="n">13.7%</td><td class="n">3.3%</td><td class="n">94.6%</td></tr><tr><td>Network A, classes weighted equally</td><td class="n">6.2%</td><td class="n">7.3%</td><td class="n">92.9%</td></tr><tr><td>Paper, neural network</td><td class="n">3.9%</td><td class="n">5.8%</td><td class="n">94.6%</td></tr><tr><td>Paper, analytical model</td><td class="n">18.1%</td><td class="n">10.1%</td><td class="n">88.4%</td></tr></tbody></table><!-- /table:defect -->
@@ -42,7 +42,7 @@ University of Rome Tor Vergata, December 2026</p>
 <p class="cap">Table 2. Grain size, test points without the defect (3,648 points).</p>
 <!-- table:grain --><table><thead><tr><th></th><th>MSE (µm²)</th><th>MAPE</th><th>Within 25%</th></tr></thead><tbody><tr><td>Network B</td><td class="n">10.38</td><td class="n">11.2%</td><td class="n">91.0%</td></tr><tr><td>Paper, neural network</td><td class="n">9.77</td><td class="n">10.9%</td><td class="n">91.1%</td></tr><tr><td>Paper, analytical model</td><td class="n">48.3</td><td class="n">22.7%</td><td class="n">59.1%</td></tr></tbody></table><!-- /table:grain -->
 
-<p>Network B is very close to the paper. Network A with standard training has the same accuracy as the paper but misses many more defects. With equal class weights it misses 6.2% of them and gives more false alarms. In the paper the text and the confusion matrix of Fig. 14 disagree on which error is which. We followed the matrix.</p>
+<p>Network B is very close to the paper. Network A with normal training has the same accuracy as the paper but misses many more defects. With equal class weights it misses 6.2% of the defects but gives 7.3% false alarms. The paper's text swaps the two error rates of its Fig. 14 confusion matrix. Table 1 uses the values of the matrix.</p>
 
 <div class="figs">
 <figure><img src="figures/extrusion_defect.png" alt="Confusion chart of network A on the test set" width="960" height="782" loading="lazy"><figcaption>Figure 1. Network A with equal class weights on the test set.</figcaption></figure>
@@ -51,17 +51,17 @@ University of Rome Tor Vergata, December 2026</p>
 
 <h3>A press setting the networks have not seen</h3>
 
-<p>With a random split every press setting is in both the training and the test data. A new setting on the press is a harder case, and the paper does not test it. We left out one setting at a time, trained both networks on the other ten, and tested them on the one left out.</p>
+<p>With a random split every press setting is in both the training and the test data. A new setting on the press is a harder case, and the paper does not test it. We left out one setting at a time, trained both networks on the other ten, and tested them on the one left out. Network A used equal class weights.</p>
 
 <p class="cap">Table 3. Each press setting tested with networks trained without it. Profile A was extruded with billets at 450 and 500 &deg;C, profile B at 500 &deg;C.</p>
 <!-- table:unseen --><table class="wide"><thead><tr><th>Profile, billet, ram speed</th><th>Points</th><th>Defects</th><th>Missed</th><th>False alarms</th><th>Grain size within 25%</th></tr></thead><tbody><tr><td>A, 450 °C, 2 mm/s</td><td class="n">2,955</td><td class="n">1</td><td class="n">100.0%</td><td class="n">0.0%</td><td class="n">61.3%</td></tr><tr><td>A, 450 °C, 5 mm/s</td><td class="n">2,939</td><td class="n">487</td><td class="n">57.9%</td><td class="n">8.1%</td><td class="n">56.5%</td></tr><tr><td>A, 450 °C, 10 mm/s</td><td class="n">2,955</td><td class="n">881</td><td class="n">8.5%</td><td class="n">11.4%</td><td class="n">33.7%</td></tr><tr><td>A, 500 °C, 2 mm/s</td><td class="n">2,931</td><td class="n">0</td><td class="n">–</td><td class="n">2.5%</td><td class="n">48.1%</td></tr><tr><td>A, 500 °C, 5 mm/s</td><td class="n">2,931</td><td class="n">473</td><td class="n">9.7%</td><td class="n">18.9%</td><td class="n">38.6%</td></tr><tr><td>A, 500 °C, 10 mm/s</td><td class="n">2,928</td><td class="n">1,042</td><td class="n">0.7%</td><td class="n">50.0%</td><td class="n">65.9%</td></tr><tr><td>B, 500 °C, 2 mm/s</td><td class="n">1,034</td><td class="n">80</td><td class="n">100.0%</td><td class="n">0.1%</td><td class="n">30.6%</td></tr><tr><td>B, 500 °C, 5 mm/s</td><td class="n">1,029</td><td class="n">216</td><td class="n">11.1%</td><td class="n">39.4%</td><td class="n">39.4%</td></tr><tr><td>B, 500 °C, 10 mm/s</td><td class="n">1,028</td><td class="n">476</td><td class="n">5.7%</td><td class="n">9.2%</td><td class="n">68.5%</td></tr><tr><td>B, 500 °C, 15 mm/s</td><td class="n">1,035</td><td class="n">395</td><td class="n">3.0%</td><td class="n">19.5%</td><td class="n">70.5%</td></tr><tr><td>B, 500 °C, 20 mm/s</td><td class="n">1,038</td><td class="n">337</td><td class="n">3.6%</td><td class="n">13.4%</td><td class="n">70.5%</td></tr><tr><td>All settings</td><td class="n">22,803</td><td class="n">4,388</td><td class="n">12.9%</td><td class="n">13.6%</td><td class="n">51.2%</td></tr></tbody></table><!-- /table:unseen -->
 
-<p>The results drop a lot. Over all settings, 12.9% of the defects are missed and only half of the grain sizes are within 25%. The worst case is profile B at 2 mm/s. All 80 of its defects are missed. At 2 mm/s profile A has only one defect point, so the networks had almost no similar defects to learn from. The networks work well for settings like the ones they were trained on, but they should not be trusted on a new setting without more data.</p>
+<p>The results are much worse than with the random split. Over all settings 12.9% of the defects are missed and only 51.2% of the grain sizes are within 25%. The worst case is profile B at 2 mm/s, where all 80 defects are missed. At 2 mm/s profile A has only one defect point, so the training data contain almost no defects at this speed. The networks predict well for settings they were trained on. For a new setting they need measured data from that setting first.</p>
 
-<h3>Try the networks</h3>
+<h3>Interactive test</h3>
 
 <div class="try" id="try1">
-<p class="howto">Pick a press setting. The left map shows the measurement and the right map the prediction. Click a point to load its values into the sliders, then move them to see how the prediction changes.</p>
+<p class="howto">Measured and predicted maps of the selected press setting. Network A is the version with equal class weights. Click a point to load its eight inputs into the sliders.</p>
 <div class="row">
 <label>Press setting <select id="cond"></select></label>
 <label>Networks
@@ -87,27 +87,27 @@ University of Rome Tor Vergata, December 2026</p>
 <section id="fabric">
 <h2>2&nbsp; Checkered fabric</h2>
 
-<p>This dataset has 150 photos of a checkered fabric in three classes: no defect, a line and a circle. The photos come from five scenes. In every scene each class was photographed ten times, with almost no change between the shots. A random split would put near copies of the same photo in training and test, so we always tested on a whole scene. We trained five networks, each without one scene, and tested each one on the scene it had not seen.</p>
+<p>The dataset has 150 photos of a checkered fabric with no defect, a line or a circle. The photos come from five scenes. In every scene each class was photographed ten times with almost no change between the shots. A random split would put near copies of the same photo in training and test, so we always tested on a whole scene. We trained five networks, each without one scene, and tested each one on the scene it had not seen.</p>
 
-<p>The network is a small convolutional network. It looks at the photo at 192&nbsp;&times;&nbsp;192 pixels and has five convolution layers, each followed by batch normalisation and ReLU, then a global max pooling layer and a softmax output for the three classes. During training every photo was turned, mirrored, shifted and zoomed at random, so the network has to learn the defect and not its position. We used Adam for 40 epochs.</p>
+<p>We used a small convolutional network with an input of 192&nbsp;&times;&nbsp;192 pixels. It has five convolution layers, each followed by batch normalisation and ReLU. A global max pooling layer, a fully connected layer and a softmax layer give the three classes. The training photos were randomly rotated by up to 20&deg; and mirrored. They were also shifted by up to 20 pixels and scaled by 0.9 to 1.1. Training used Adam for 40 epochs.</p>
 
 <p class="cap">Table 4. Fabric photos from the scene left out of training.</p>
-<!-- table:fabric --><table><thead><tr><th>Scene left out</th><th>Photos right</th><th>Lowest score for the true class</th></tr></thead><tbody><tr><td>1</td><td class="n">30 of 30</td><td class="n">0.978</td></tr><tr><td>2</td><td class="n">30 of 30</td><td class="n">0.993</td></tr><tr><td>3</td><td class="n">30 of 30</td><td class="n">0.937</td></tr><tr><td>4</td><td class="n">30 of 30</td><td class="n">0.983</td></tr><tr><td>5</td><td class="n">30 of 30</td><td class="n">0.921</td></tr><tr><td>All</td><td class="n">150 of 150</td><td class="n">0.921</td></tr></tbody></table><!-- /table:fabric -->
+<!-- table:fabric --><table><thead><tr><th>Scene left out</th><th>Correct</th><th>Lowest score for the true class</th></tr></thead><tbody><tr><td>1</td><td class="n">30 of 30</td><td class="n">0.978</td></tr><tr><td>2</td><td class="n">30 of 30</td><td class="n">0.993</td></tr><tr><td>3</td><td class="n">30 of 30</td><td class="n">0.937</td></tr><tr><td>4</td><td class="n">30 of 30</td><td class="n">0.983</td></tr><tr><td>5</td><td class="n">30 of 30</td><td class="n">0.921</td></tr><tr><td>All</td><td class="n">150 of 150</td><td class="n">0.921</td></tr></tbody></table><!-- /table:fabric -->
 
 <div class="figs one">
 <figure><img src="figures/fabric_training.png" alt="Training loss over the iterations for the network trained without scene 5" width="960" height="772" loading="lazy"><figcaption>Figure 3. Training loss of the network trained without scene 5.</figcaption></figure>
 </div>
 
-<p id="fabricText">Every photo was classified correctly. Still, five scenes of one fabric is a small test. The network has only seen this fabric under this light, so other fabrics or other lighting can easily fool it.</p>
+<p id="fabricText">All 150 photos were classified correctly. The test is still small. All photos show one fabric under similar lighting, so other fabrics or lighting conditions may give worse results.</p>
 
-<h3>Try the network</h3>
+<h3>Interactive test</h3>
 
 <div class="try" id="try2">
-<p class="howto">Click a photo. Each one is judged by the network that was trained without its scene. You can also load a photo of your own. For your own photo the page uses the average of the five networks.</p>
+<p class="howto">Each example photo is classified by the network trained without its scene. An uploaded photo is classified by the average output of the five networks.</p>
 <div class="two fabric">
 <div>
 <div id="thumbs"></div>
-<p class="upload"><label for="file">Your own photo</label> <input type="file" id="file" accept="image/*"></p>
+<p class="upload"><label for="file">Upload a photo</label> <input type="file" id="file" accept="image/*"></p>
 </div>
 <div>
 <div id="verdict"></div>
@@ -121,9 +121,9 @@ University of Rome Tor Vergata, December 2026</p>
 <section id="plating">
 <h2>3&nbsp; Electroplating</h2>
 
-<p>The data have 1,500 plating tests. Each test has eight process settings and two measured results, the coating thickness and the electrical resistivity. The project sheet mentions surface roughness, but the files contain thickness, so we used thickness.</p>
+<p>The data have 1,500 plating tests. Each test has eight process settings and two measured results, the coating thickness and the electrical resistivity. The project sheet asks for roughness and resistivity. The files contain thickness instead of roughness, so we predicted thickness and resistivity.</p>
 
-<p>We trained one network per result, each with one hidden layer of tanh neurons. First, 20% of the tests were put aside for the final check. The number of neurons was then chosen with 5-fold cross-validation on the other 80%. A linear regression on the same data is given for comparison.</p>
+<p>We trained one network per result, each with one hidden layer of tanh neurons. We first put a random 20% of the tests aside as the test set. The number of neurons was then chosen with 5-fold cross-validation on the other 80%. A linear regression fitted to the same training data is given for comparison.</p>
 
 <p class="cap">Table 5. Test set (300 tests).</p>
 <!-- table:plating --><table class="wide"><thead><tr><th></th><th>Neurons</th><th>MAE</th><th>MAPE</th><th>RMSE</th><th>R²</th><th>R², linear model</th></tr></thead><tbody><tr><td>Thickness (µm)</td><td class="n">20</td><td class="n">1.49</td><td class="n">5.0%</td><td class="n">2.10</td><td class="n">0.994</td><td class="n">0.895</td></tr><tr><td>Resistivity (µΩ·cm)</td><td class="n">2</td><td class="n">0.199</td><td class="n">4.9%</td><td class="n">0.256</td><td class="n">0.589</td><td class="n">0.374</td></tr></tbody></table><!-- /table:plating -->
@@ -133,27 +133,23 @@ University of Rome Tor Vergata, December 2026</p>
 <figure><img src="figures/electroplating_test_resistivity.png" alt="Predicted against measured resistivity" width="739" height="758" loading="lazy"><figcaption>Figure 5. Resistivity, predicted against measured.</figcaption></figure>
 </div>
 
-<p>Thickness is predicted very well. Resistivity is much harder. The best network has only two neurons and explains about 59% of the variation. Larger networks were worse in cross-validation, so the rest of the variation is probably noise, or it depends on something that is not in the data.</p>
+<p>Thickness is predicted very well. Resistivity is much harder. The best network has only two neurons and explains 59% of the variance. Larger networks did worse in cross-validation. The rest of the variance is probably noise, or it depends on something that is not in the data.</p>
 
-<h3>Try the networks</h3>
+<h3>Interactive test</h3>
 
 <div class="try" id="try3">
-<p class="howto">Move the sliders to set up a test. The button loads a real test from the 20% that was kept aside, so you can compare the prediction with the measurement.</p>
+<p class="howto">The sliders set the eight process settings. The button loads a test from the test set with its measured values.</p>
 <div class="two">
 <div id="sliders3" class="sliders"></div>
 <div>
 <div id="platingResult"></div>
 <p><button id="testrow" type="button">Load a test from the test set</button></p>
-<figure class="plot"><figcaption>Predicted thickness over plating time, with the other settings as above</figcaption><canvas id="curve" width="520" height="260" role="img" aria-label="Predicted thickness over plating time"></canvas></figure>
+<figure class="plot"><figcaption>Predicted thickness against plating time, with the other settings fixed</figcaption><canvas id="curve" width="520" height="260" role="img" aria-label="Predicted thickness over plating time"></canvas></figure>
 </div>
 </div>
 </div>
 </section>
 
-
-<footer>
-<p>The networks were trained in MATLAB and their weights were saved to JSON files. This page repeats the same calculations in JavaScript, so nothing is sent to a server.</p>
-</footer>
 </main>
 <script type="module" src="app.js"></script>
 </body>

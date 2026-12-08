@@ -1,7 +1,7 @@
-// Runs the networks trained in MATLAB. Their weights are in data/*.json (written by research/build_web.py).
+// Interactive sections. Forward pass of the trained MATLAB networks, weights in data/*.json.
 const $ = id => document.getElementById(id);
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
-const OFF = window.OFFLINE;                                                // only set in the single-file version
+const OFF = window.OFFLINE;                                                // embedded data of the single-file version
 const load = f => OFF ? Promise.resolve(OFF[f]) : fetch('data/' + f).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.text(); });
 const getData = f => load(f).then(JSON.parse), photo = f => OFF ? OFF['photos/' + f] : 'photos/' + f;
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -25,7 +25,7 @@ function dense(net, x) {
 }
 
 function sliders(box, items, onChange) {
-  const text = it => fmt(it.show ? it.show(it.value) : it.value) + (it.unit ? ' ' + it.unit : '');
+  const text = it => fmt(it.show ? it.show(it.value) : it.value) + (it.unit === '%' ? '%' : it.unit ? ' ' + it.unit : '');
   box.replaceChildren(...items.map(it => {
     const l = document.createElement('label'), s = document.createElement('input'), o = document.createElement('output');
     l.append(it.name, o, s); s.type = 'range'; s.min = 0; s.max = 1000;
@@ -80,7 +80,7 @@ function update() {
   drawMaps();
   const paper = $('which').value === 'paper', t = paper ? pts.filter(p => p.test) : pts, yes = t.filter(p => p.pcg), no = t.filter(p => !p.pcg);
   const miss = yes.filter(p => !p.says).length, fa = no.filter(p => p.says).length, gr = no.filter(p => !p.says).map(p => Math.abs(p.gp - p.grain));
-  $('condStats').innerHTML = table([paper ? 'Test points' : 'Points', 'Defects', 'Missed', 'False alarms', 'Mean grain error'],
+  $('condStats').innerHTML = table([paper ? 'Test points' : 'Points', 'Defects', 'Missed', 'False alarms', 'Mean grain size error'],
     [[t.length.toLocaleString('en'), yes.length.toLocaleString('en'), yes.length ? `${miss} (${pct(miss / yes.length)})` : '–', `${fa} (${pct(fa / no.length)})`, gr.length ? (gr.reduce((a, b) => a + b) / gr.length).toFixed(1) + ' µm' : '–']]);
   if (!picked) { const q = pts.filter(v => v.test && !v.pcg), p = q[Math.floor(q.length / 4)]; picked = p; ctl1.forEach((c, i) => c.set(p.x[i])); drawMaps(); showPoint(p.x, p); }
 }
@@ -100,9 +100,9 @@ function showPoint(x, p) {
   const N = nets1(), prob = dense(N.pcg, x)[1], g = dense(N.grain, x)[0];
   $('point').innerHTML = table(['', 'Predicted', 'Measured'], [
     ['PCG defect', `<span class="big">${prob > .5 ? 'yes' : 'no'}</span>`, p ? (p.pcg ? 'yes' : 'no') : ''],
-    ['Probability of the defect', pct(prob), ''],
+    ['Defect score', pct(prob), ''],
     ['Grain size', prob > .5 ? '–' : `<span class="big">${g.toFixed(1)} µm</span>`, p ? (p.pcg ? '–' : p.grain.toFixed(1) + ' µm') : '']]) +
-    `<p class="howto">${p ? 'Point from the map.' : 'Values set with the sliders.'} The grain size is only predicted where there is no defect.</p>`;
+    `<p class="howto">${p ? 'Inputs of the selected point.' : 'Inputs set with the sliders.'} Grain size is predicted only for points classified as sound.</p>`;
 }
 
 // ---------------------------------------------------------------- 2 fabric
@@ -132,7 +132,7 @@ function fabricNet(x, net) {                                               // x:
   return { p: e.map(v => v / t), f, C, H, W };
 }
 
-// the resize of augmentedImageDatastore, as in MATLAB: bilinear with antialiasing, one dimension after the other, rounded to whole pixel values after each pass
+// resize of augmentedImageDatastore: bilinear with antialiasing, one dimension at a time, rounded to integer pixel values after each pass
 const tri = x => { const a = Math.abs(x); return a <= 1 ? 1 - a : 0; };
 function weights(inLen, outLen) {
   const sc = outLen / inLen, kw = sc < 1 ? 2 / sc : 2, h = sc < 1 ? v => sc * tri(sc * v) : tri, P = Math.ceil(kw) + 2, out = [];
@@ -149,12 +149,12 @@ function resize(src, S, T) {                                               // sr
   for (let c = 0; c < 3; c++) for (let i = 0; i < T; i++) for (let j = 0; j < T; j++) { const [idx, w] = k[j]; let v = 0; for (let q = 0; q < idx.length; q++) v += w[q] * a[(c * T + i) * S + idx[q]]; out[(c * T + i) * T + j] = r8(v); }
   return out;
 }
-function crops(im) {                                                       // the whole photo if it is (almost) square, otherwise a square from each end
+function crops(im) {                                                       // square crops: the whole photo if nearly square, otherwise one square at each end
   const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h), sq = Math.abs(w - h) < .05 * s;
   const at = sq ? [[(w - s) / 2, (h - s) / 2]] : w > h ? [[0, 0], [w - s, 0]] : [[0, 0], [0, h - s]];
   return at.map(([x, y]) => {
     const cv = canvas(384, 384), c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high'; c.drawImage(im, x, y, s, s, 0, 0, 384, 384);
-    return { x, y, s, t: resize(c.getImageData(0, 0, 384, 384).data, 384, 192) };      // the example photos are 384 px, the size MATLAB used
+    return { x, y, s, t: resize(c.getImageData(0, 0, 384, 384).data, 384, 192) };      // 384 px, the resolution of the training photos
   });
 }
 let fb = null;
@@ -168,23 +168,23 @@ async function initFabric() {
   }));
   $('file').onchange = e => {
     const f = e.target.files[0]; if (!f) return; for (const q of $('thumbs').children) q.setAttribute('aria-pressed', 'false');
-    const im = new Image(); im.onload = () => check(im, null, fb.nets); im.onerror = () => { $('verdict').innerHTML = '<p class="wrong">This file could not be opened as a photo. Please try a JPG or PNG.</p>'; }; im.src = URL.createObjectURL(f);
+    const im = new Image(); im.onload = () => check(im, null, fb.nets); im.onerror = () => { $('verdict').innerHTML = '<p class="wrong">The file could not be read as an image. Use a JPG or PNG file.</p>'; }; im.src = URL.createObjectURL(f);
   };
   $('thumbs').firstChild.click();
 }
-function check(im, ex1, nets) {                                            // own photos: average of the five networks
+function check(im, ex1, nets) {                                            // output averaged over the given networks (all five for an uploaded photo)
   const all = crops(im).map(c => { const r = nets.map(n => fabricNet(c.t, n)); return { ...c, r, p: [0, 1, 2].map(k => r.reduce((a, v) => a + v.p[k], 0) / r.length) }; });
   const best = all.reduce((a, b) => b.p[2] < a.p[2] ? b : a), k = best.p.indexOf(Math.max(...best.p)), { H, W, C } = best.r[0];
   const cv = $('photo'), c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, best.x, best.y, best.s, best.s, 0, 0, 384, 384);
-  if (k !== 2) {                                                            // where the network found the defect: last feature maps weighted by the output layer
+  if (k !== 2) {                                                            // class activation map: last feature maps weighted by the output layer
     const m = new Float32Array(H * W); best.r.forEach((r, n) => { for (let i = 0; i < m.length; i++) for (let q = 0; q < C; q++) m[i] += nets[n].W[k * C + q] * r.f[q * H * W + i]; });
     const hi = Math.max(...m), id = new ImageData(W, H); m.forEach((v, i) => { id.data.set([217, 83, 25, 255 * .6 * Math.max(0, v / hi - .35) / .65], 4 * i); });
     const o = canvas(W, H); o.getContext('2d').putImageData(id, 0, 0); c.drawImage(o, 0, 0, 384, 384);
   }
   const says = fb.classes[k], name = { 'No defect': 'No defect', Circle: 'Circle defect', Line: 'Line defect' }[says];
-  const mark = ex1 === null ? '' : says === ex1.truth ? ' <span class="right">(right)</span>' : ` <span class="wrong">(wrong, it is ${ex1.truth.toLowerCase()})</span>`;
+  const mark = ex1 === null ? '' : says === ex1.truth ? ' <span class="right">(correct)</span>' : ` <span class="wrong">(wrong, true class ${ex1.truth.toLowerCase()})</span>`;
   $('verdict').innerHTML = `<p><span class="big">${name}</span>${mark}</p><div class="bars">${fb.classes.map((n, i) => `<div class="${i === k ? 'on' : ''}"><span>${n}</span><i style="width:${Math.max(1, 100 * best.p[i])}%"></i><span>${pct(best.p[i])}</span></div>`).join('')}</div>` +
-    `<p class="howto">${ex1 ? `Scene ${ex1.scene}, judged by the network trained without it.` : 'Average of the five networks.'}${k === 2 ? '' : ' The orange area is where the network found the defect.'}</p>`;
+    `<p class="howto">${ex1 ? `Scene ${ex1.scene}, classified by the network trained without this scene.` : 'Average output of the five networks.'}${k === 2 ? '' : ' Orange shows the class activation map of the predicted class.'}</p>`;
   window.__last = { p: best.p, says };
 }
 
@@ -205,11 +205,11 @@ function plating() {
   $('platingResult').innerHTML = table(['', 'Predicted', meas ? `Measured (test ${meas.k} of ${pl.test.x.length})` : 'Measured'], [
     ['Coating thickness', `<span class="big">${th.toFixed(1)} µm</span>`, meas ? meas.thick.toFixed(1) + ' µm' : ''],
     ['Resistivity', `<span class="big">${re.toFixed(3)} µΩ·cm</span>`, meas ? meas.res.toFixed(3) + ' µΩ·cm' : '']]) +
-    `<p class="howto">On the test set the typical error (RMSE) is ${pl.rmse.thick.toFixed(1)} µm for thickness and ${pl.rmse.res.toFixed(2)} µΩ·cm for resistivity.</p>`;
+    `<p class="howto">Test set RMSE ${pl.rmse.thick.toFixed(2)} µm for thickness and ${pl.rmse.res.toFixed(3)} µΩ·cm for resistivity.</p>`;
   drawCurve(x);
 }
 function drawCurve(x) {
-  const cv = $('curve'), r = devicePixelRatio || 1, W = Math.round(cv.clientWidth) || 520, H = Math.round(W / 2); cv.width = W * r; cv.height = H * r; const c = cv.getContext('2d'); c.scale(r, r); c.clearRect(0, 0, W, H);   // drawn at the size it is shown, so the text keeps its size
+  const cv = $('curve'), r = devicePixelRatio || 1, W = Math.round(cv.clientWidth) || 520, H = Math.round(W / 2); cv.width = W * r; cv.height = H * r; const c = cv.getContext('2d'); c.scale(r, r); c.clearRect(0, 0, W, H);   // canvas resolution follows its displayed width
   const [l, b, t, s] = [52, 44, 12, 12], t0 = pl.lo[1], t1 = pl.hi[1], ys = Array.from({ length: 61 }, (_, i) => dense(pl.nets.thick, x.map((v, k) => k === 1 ? t0 + (t1 - t0) * i / 60 : v))[0]), top = Math.max(20, Math.ceil(Math.max(...ys) / 20) * 20);
   const X = v => l + (W - l - s) * (v - t0) / (t1 - t0), Y = v => t + (H - t - b) * (1 - v / top);
   c.font = '13px Georgia, "Times New Roman", serif'; c.fillStyle = '#262626'; c.strokeStyle = '#dcdcdc'; c.lineWidth = 1; c.textAlign = 'right'; c.textBaseline = 'middle';
@@ -222,6 +222,6 @@ function drawCurve(x) {
 }
 
 // ---------------------------------------------------------------- start
-const fail = (id, e) => { $(id).insertAdjacentHTML('beforeend', `<p class="wrong">This part could not be loaded (${e.message}). Please reload the page.</p>`); console.error(e); };
+const fail = (id, e) => { $(id).insertAdjacentHTML('beforeend', `<p class="wrong">This section could not be loaded (${e.message}). Reload the page.</p>`); console.error(e); };
 const ready = Promise.all([initExtrusion().catch(e => fail('try1', e)), initFabric().catch(e => fail('try2', e)), initPlating().catch(e => fail('try3', e))]);
 window.__app = { dense, fabricNet, crops, resize, data: () => ({ ex, fb, pl }), ready };
