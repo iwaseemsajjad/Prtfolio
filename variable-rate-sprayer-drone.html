@@ -30,11 +30,11 @@
 <main class="project">
 
 <section class="wrap p-head">
-  <a class="back" href="/#ariel-robotics-lab">← Ariel Robotics Lab</a>
+  <a class="back" href="/#aerial-robotics-lab">← NUST Aerial Robotics Lab</a>
   <dl class="p-spec">
     <div><dt>Year</dt><dd>2024</dd></div>
-    <div><dt>Where</dt><dd>Ariel Robotics Lab, NUST, Islamabad</dd></div>
-    <div><dt>Team</dt><dd>Four people</dd></div>
+    <div><dt>Where</dt><dd>NUST Aerial Robotics Lab</dd></div>
+    <div><dt>Role</dt><dd>Team leader</dd></div>
   </dl>
   <div class="p-title">
     <h1>Variable rate sprayer for agricultural drones</h1>
@@ -52,9 +52,15 @@
     <p class="lede">Orchards are often sprayed by hand or from a tractor, so a lot of pesticide lands between the trees. We built a drone sprayer to put it on the trees instead.</p>
     <p>The drone is a hexacopter with a Pixhawk flight controller. It carries a 1.5 litre tank, a 12 V diaphragm pump and flat fan nozzles, and the whole spray system comes off the frame.</p>
     <h3>My part</h3>
-    <p>The work was split four ways: tree detection, control, the spray system, and path planning and navigation. I worked on path planning and navigation.</p>
-    <h3>How it decides where to spray</h3>
-    <p>A detection model finds the citrus trees in an aerial image and turns the image into a simple map. Tree areas are marked for full spray and the gaps for none. The flight route is set as waypoints in QGroundControl.</p>
+    <p>I led the team of four and did the tree detection, machine learning and robotics work. Dr. Zaib Ali supervised the project.</p>
+    <h3>Finding the trees</h3>
+    <p>I trained a YOLO model in Roboflow to find citrus trees in aerial images. The dataset was small, 65 images with 1,496 labelled trees.</p>
+    <dl class="specs">
+      <div><dt>Mean average precision</dt><dd>96.1%</dd></div>
+      <div><dt>Precision</dt><dd>89.5%</dd></div>
+      <div><dt>Recall</dt><dd>89.0%</dd></div>
+    </dl>
+    <p>A Python script turns the detections into a simple map. Tree areas are marked for full spray and the gaps for none. The flight route is set as waypoints in QGroundControl.</p>
     <h3>Testing the nozzle</h3>
     <p>We simulated the nozzle in ANSYS Fluent, then ran the pump at the same pressures and weighed the water that came out.</p>
     <dl class="specs">
@@ -64,6 +70,8 @@
     </dl>
     <h3>What we would improve</h3>
     <p>Strong wind upsets the drone, and liquid moving in the tank makes it less stable. Baffles in the tank and image processing on board would be the next steps.</p>
+    <h3>Full report</h3>
+    <p><a href="assets/files/variable-rate-sprayer-report.pdf">Read the project report (PDF)</a></p>
   </div>
 </section>
 
@@ -132,7 +140,7 @@
     </figure>
 <figure class="tile reveal">
       <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/waypoints.jpg" data-caption="Waypoints set in QGroundControl" aria-label="Enlarge image 8">
-        <img src="assets/img/agri-sprayer/waypoints.jpg" alt="Waypoints set in QGroundControl" width="1119" height="597" loading="lazy" decoding="async">
+        <img src="assets/img/agri-sprayer/waypoints.jpg" alt="Waypoints set in QGroundControl" width="869" height="413" loading="lazy" decoding="async">
       </button>
       <figcaption><span class="tile-n">08</span><span class="tile-c">Waypoints set in QGroundControl</span></figcaption>
     </figure>
