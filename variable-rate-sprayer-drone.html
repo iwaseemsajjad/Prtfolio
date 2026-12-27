@@ -52,22 +52,30 @@
     <p class="lede">Orchards are often sprayed by hand or from a tractor, so a lot of pesticide lands between the trees. We built a drone sprayer to put it on the trees instead.</p>
     <p>The drone is a hexacopter with a Pixhawk flight controller. It carries a 1.5 litre tank, a 12 V diaphragm pump and flat fan nozzles, and the whole spray system comes off the frame.</p>
     <h3>My part</h3>
-    <p>I led the team of four and did the tree detection, machine learning and robotics work. Dr. Zaib Ali supervised the project.</p>
-    <h3>Finding the trees</h3>
-    <p>I trained a YOLO model in Roboflow to find citrus trees in aerial images. The dataset was small, 65 images with 1,496 labelled trees.</p>
-    <dl class="specs">
-      <div><dt>Mean average precision</dt><dd>96.1%</dd></div>
-      <div><dt>Precision</dt><dd>89.5%</dd></div>
-      <div><dt>Recall</dt><dd>89.0%</dd></div>
-    </dl>
-    <p>A Python script turns the detections into a simple map. Tree areas are marked for full spray and the gaps for none. The flight route is set as waypoints in QGroundControl.</p>
-    <h3>Testing the nozzle</h3>
-    <p>We simulated the nozzle in ANSYS Fluent, then ran the pump at the same pressures and weighed the water that came out.</p>
+    <p>I was the team leader, with three teammates and Dr. Zaib Ali as our supervisor. My own engineering work was:</p>
+    <ul>
+      <li><strong>Flow simulation.</strong> CFD of the pipes and the 110° flat fan nozzle in ANSYS Fluent, checked against bench tests.</li>
+      <li><strong>Tree detection.</strong> A YOLO model trained to find citrus trees in aerial images.</li>
+      <li><strong>Robotics.</strong> Python on a Raspberry Pi 4 to switch the sprayer on and off, and flight waypoints in QGroundControl.</li>
+    </ul>
+    <h3>Simulating the flow in ANSYS Fluent</h3>
+    <p>I ran steady simulations with the k-epsilon turbulence model and the coupled solver, with a set pressure at the inlet and open air at the outlet. I solved the pipe assembly and the nozzle separately, each at 2.1, 4 and 6 bar.</p>
+    <p>The pipe model showed where pressure is lost. It drops at the T-joint and again along the side pipes that feed the nozzles. The nozzle model gave the flow rate at each pressure.</p>
+    <h3>Checking it on the bench</h3>
+    <p>To check the nozzle model, we ran the pump at the same pressures and weighed the water that came out. The simulated flow was within 14% of the measured flow at every pressure.</p>
     <dl class="specs">
       <div><dt>2.1 bar</dt><dd>5.0 g/s simulated, 5.8 g/s measured</dd></div>
       <div><dt>4 bar</dt><dd>7.4 g/s simulated, 7.1 g/s measured</dd></div>
       <div><dt>6 bar</dt><dd>9.0 g/s simulated, 8.2 g/s measured</dd></div>
     </dl>
+    <h3>Finding the trees and switching the spray</h3>
+    <p>I trained the model in Roboflow for 150 epochs. The dataset was small, 65 images of 416 × 416 pixels with 1,496 labelled trees.</p>
+    <dl class="specs">
+      <div><dt>Mean average precision</dt><dd>96.1%</dd></div>
+      <div><dt>Precision</dt><dd>89.5%</dd></div>
+      <div><dt>Recall</dt><dd>89.0%</dd></div>
+    </dl>
+    <p>My Python script turns the detections into a black and white map, white for tree and black for gap. That becomes a 1 or 0 signal on the Raspberry Pi pins, which turns the sprayer on or off.</p>
     <h3>What we would improve</h3>
     <p>Strong wind upsets the drone, and liquid moving in the tank makes it less stable. Baffles in the tank and image processing on board would be the next steps.</p>
     <h3>Full report</h3>
@@ -94,7 +102,7 @@
 </section>
 
 <section class="wrap p-section">
-  <header class="p-sechead"><span class="p-kicker">Gallery</span><span class="p-count">08 images</span></header>
+  <header class="p-sechead"><span class="p-kicker">Gallery</span><span class="p-count">09 images</span></header>
   <div class="p-gallery" data-gallery>
     <figure class="tile reveal">
       <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/top-view.jpg" data-caption="The hexacopter from above" aria-label="Enlarge image 1">
@@ -133,16 +141,22 @@
       <figcaption><span class="tile-n">06</span><span class="tile-c">Simulated nozzle flow at the same pressures</span></figcaption>
     </figure>
 <figure class="tile reveal">
-      <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/canopy-detection.jpg" data-caption="Citrus trees detected in an aerial image" aria-label="Enlarge image 7">
-        <img src="assets/img/agri-sprayer/canopy-detection.jpg" alt="Citrus trees detected in an aerial image" width="1006" height="1500" loading="lazy" decoding="async">
+      <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/pipe-pressure.jpg" data-caption="Simulated pressure in the pipe and T-joint at 4 bar" aria-label="Enlarge image 7">
+        <img src="assets/img/agri-sprayer/pipe-pressure.jpg" alt="Simulated pressure in the pipe and T-joint at 4 bar" width="1040" height="707" loading="lazy" decoding="async">
       </button>
-      <figcaption><span class="tile-n">07</span><span class="tile-c">Citrus trees detected in an aerial image</span></figcaption>
+      <figcaption><span class="tile-n">07</span><span class="tile-c">Simulated pressure in the pipe and T-joint at 4 bar</span></figcaption>
     </figure>
 <figure class="tile reveal">
-      <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/waypoints.jpg" data-caption="Waypoints set in QGroundControl" aria-label="Enlarge image 8">
+      <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/canopy-detection.jpg" data-caption="Citrus trees detected in an aerial image" aria-label="Enlarge image 8">
+        <img src="assets/img/agri-sprayer/canopy-detection.jpg" alt="Citrus trees detected in an aerial image" width="1006" height="1500" loading="lazy" decoding="async">
+      </button>
+      <figcaption><span class="tile-n">08</span><span class="tile-c">Citrus trees detected in an aerial image</span></figcaption>
+    </figure>
+<figure class="tile reveal">
+      <button class="shot-btn plate plate--square" data-full="assets/img/agri-sprayer/waypoints.jpg" data-caption="Waypoints set in QGroundControl" aria-label="Enlarge image 9">
         <img src="assets/img/agri-sprayer/waypoints.jpg" alt="Waypoints set in QGroundControl" width="869" height="413" loading="lazy" decoding="async">
       </button>
-      <figcaption><span class="tile-n">08</span><span class="tile-c">Waypoints set in QGroundControl</span></figcaption>
+      <figcaption><span class="tile-n">09</span><span class="tile-c">Waypoints set in QGroundControl</span></figcaption>
     </figure>
   </div>
 </section>
